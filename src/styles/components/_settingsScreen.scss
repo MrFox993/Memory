@@ -169,6 +169,23 @@ body:has(.settings-screen:not(.hide)) {
       .option-row:hover::after {
         opacity: 1;
       }
+
+      input[type="radio"]::after {
+        transform: scale(0);
+      }
+
+      .option-row:hover input[type="radio"]::after {
+        transform: scale(1);
+      }
+
+      &:hover .theme-option--selected input[type="radio"]::after {
+        transform: scale(0);
+      }
+
+      .option-row:hover input[type="radio"]::after {
+        transform: scale(1);
+      }
+
     }
   }
 
