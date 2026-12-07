@@ -186,6 +186,17 @@ body:has(.settings-screen:not(.hide)) {
         transform: scale(1);
       }
 
+      .option-row:hover label {
+        font-weight: base.$font-weight-bold;
+      }
+
+      &:hover .theme-option--selected label {
+        font-weight: base.$font-weight-regular;
+      }
+
+      .option-row:hover label {
+        font-weight: base.$font-weight-bold;
+      }
     }
   }
 
