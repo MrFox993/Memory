@@ -127,9 +127,33 @@ async function startGame(): Promise<void> {
     return;
   }
 
-  const [, boardMod, headerMod, themeMod, timersMod, screensMod] =
+  await ensureGameScreenReady();
+  await initializeGame(settings);
+}
+
+/**
+ * Registers the winner callback once after all modules are loaded.
+ *
+ * @param screensMod - The screens module used to register the winner callback.
+ */
+function ensureWinnerCallbackRegistered(screensMod: ScreensModule): void {
+  if (winnerCallbackRegistered) {
+    return;
+  }
+  screensMod.registerWinnerInitCallback(bindWinnerListeners);
+  winnerCallbackRegistered = true;
+}
+
+/**
+ * Resets and rebuilds the full game UI from the given settings.
+ *
+ * @param settings - The validated game settings used to configure the new game.
+ */
+async function initializeGame(
+  settings: ReturnType<SelectionModule["getSelectedGameSettings"]> & object,
+): Promise<void> {
+  const [boardMod, headerMod, themeMod, timersMod, screensMod] =
     await Promise.all([
-      ensureGameScreenReady(),
       getBoardModule(),
       getGameHeaderModule(),
       getThemeModule(),
@@ -137,11 +161,7 @@ async function startGame(): Promise<void> {
       getScreensModule(),
     ]);
 
-  if (!winnerCallbackRegistered) {
-    screensMod.registerWinnerInitCallback(bindWinnerListeners);
-    winnerCallbackRegistered = true;
-  }
-
+  ensureWinnerCallbackRegistered(screensMod);
   timersMod.clearEndScreenTimers();
   screensMod.resetEndScreens();
   resetGameState(settings);
