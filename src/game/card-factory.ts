@@ -32,6 +32,32 @@ function createRepeatedImageNumbers(pairCount: number, theme: ThemeAssetConfig):
 }
 
 /**
+ * Creates a single card data object for a given pair slot.
+ *
+ * @param pairId - Shared identifier for both cards of the pair.
+ * @param slotOffset - 0 for first card, NEXT_CARD_ID_OFFSET for second.
+ * @param frontImageSrc - Image source for the card front.
+ * @param deckImageSrc - Image source for the card back.
+ * @param imageAlt - Alt text for the front image.
+ * @returns One card data object.
+ */
+function createSingleCard(
+  pairId: number,
+  slotOffset: number,
+  frontImageSrc: string,
+  deckImageSrc: string,
+  imageAlt: string
+): CardData {
+  return {
+    id: pairId * CARDS_PER_PAIR + slotOffset,
+    pairId,
+    frontImageSrc,
+    deckImageSrc,
+    imageAlt,
+  };
+}
+
+/**
  * Creates the two matching card data objects for one image.
  *
  * @param imageNumber - Theme image number used for both cards.
@@ -48,22 +74,9 @@ function createCardPair(
 ): CardData[] {
   const frontImageSrc = getThemeImageSrc(theme, String(imageNumber));
   const imageAlt = `Memory card image ${imageNumber}`;
-
   return [
-    {
-      id: pairId * CARDS_PER_PAIR,
-      pairId,
-      frontImageSrc,
-      deckImageSrc,
-      imageAlt,
-    },
-    {
-      id: pairId * CARDS_PER_PAIR + NEXT_CARD_ID_OFFSET,
-      pairId,
-      frontImageSrc,
-      deckImageSrc,
-      imageAlt,
-    },
+    createSingleCard(pairId, 0, frontImageSrc, deckImageSrc, imageAlt),
+    createSingleCard(pairId, NEXT_CARD_ID_OFFSET, frontImageSrc, deckImageSrc, imageAlt),
   ];
 }
 
