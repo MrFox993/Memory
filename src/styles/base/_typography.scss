@@ -1,11 +1,11 @@
 /* Red Rose — Bold (700) */
 @font-face {
-  font-family: "Red Rose";
+  font-family: 'Red Rose';
   src:
-    local("Red Rose Bold"),
-    local("RedRose-Bold"),
-    url("/fonts/RedRose-Bold.woff2") format("woff2"),
-    url("/fonts/RedRose-Bold.woff") format("woff");
+    local('Red Rose Bold'),
+    local('RedRose-Bold'),
+    url('/fonts/RedRose-Bold.woff2') format('woff2'),
+    url('/fonts/RedRose-Bold.woff') format('woff');
   font-weight: 700;
   font-style: normal;
   font-display: swap;
@@ -13,12 +13,12 @@
 
 /* Almarai — Regular (400) */
 @font-face {
-  font-family: "Almarai";
+  font-family: 'Almarai';
   src:
-    local("Almarai Regular"),
-    local("Almarai-Regular"),
-    url("/fonts/Almarai-Regular.woff2") format("woff2"),
-    url("/fonts/Almarai-Regular.woff") format("woff");
+    local('Almarai Regular'),
+    local('Almarai-Regular'),
+    url('/fonts/Almarai-Regular.woff2') format('woff2'),
+    url('/fonts/Almarai-Regular.woff') format('woff');
   font-weight: 400;
   font-style: normal;
   font-display: swap;
@@ -26,21 +26,21 @@
 
 /* Sass font-family variables */
 $font-red-rose:
-  "Red Rose",
+  'Red Rose',
   system-ui,
   -apple-system,
-  "Segoe UI",
+  'Segoe UI',
   Roboto,
-  "Helvetica Neue",
+  'Helvetica Neue',
   Arial,
   sans-serif;
 $font-almarai:
-  "Almarai",
+  'Almarai',
   system-ui,
   -apple-system,
-  "Segoe UI",
+  'Segoe UI',
   Roboto,
-  "Helvetica Neue",
+  'Helvetica Neue',
   Arial,
   sans-serif;
 

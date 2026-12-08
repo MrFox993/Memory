@@ -1,4 +1,4 @@
-import { defineConfig } from "vite";
+import { defineConfig } from 'vite';
 
 /**
  * Vite configuration.
@@ -9,9 +9,9 @@ import { defineConfig } from "vite";
  * the config free of `@types/node` dependencies.
  */
 export default defineConfig(({ mode }) => ({
-  base: mode === "production" ? "/Memory/" : "/",
+  base: mode === 'production' ? '/Memory/' : '/',
   server: {
-    host: "0.0.0.0",
+    host: '0.0.0.0',
     port: 5173,
     watch: {
       usePolling: true,

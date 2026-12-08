@@ -1,5 +1,3 @@
-import { SHUFFLE_RANDOM_OFFSET } from "../constants/game-config";
-
 /**
  * Returns a shuffled copy of the provided items.
  *
@@ -7,5 +5,10 @@ import { SHUFFLE_RANDOM_OFFSET } from "../constants/game-config";
  * @returns New array with the same items in randomized order.
  */
 export function shuffleCards<T>(items: T[]): T[] {
-  return [...items].sort((): number => Math.random() - SHUFFLE_RANDOM_OFFSET);
+  const result = [...items];
+  for (let i = result.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [result[i], result[j]] = [result[j], result[i]];
+  }
+  return result;
 }

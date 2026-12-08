@@ -1,4 +1,4 @@
-import type { GameSettings, Player } from "../types/game";
+import type { GameSettings, Player } from '../types/game';
 
 /** Mutable runtime state of the current memory game. */
 export type GameState = {
@@ -11,7 +11,7 @@ export type GameState = {
 };
 
 export const gameState: GameState = {
-  activePlayer: "blue",
+  activePlayer: 'blue',
   scores: { blue: 0, orange: 0 },
   flippedCards: [],
   isBoardLocked: false,

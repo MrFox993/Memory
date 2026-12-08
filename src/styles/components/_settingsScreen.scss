@@ -1,17 +1,12 @@
-@use "../base/main" as base;
-@use "../abstracts/main" as abstracts;
+@use '../base/main' as base;
+@use '../abstracts/main' as abstracts;
 
 body:has(.settings-screen:not(.hide)) {
   background-color: abstracts.$surface-light;
 }
 
 .settings-screen {
-  @include abstracts.flexContent(
-    $display: flex,
-    $justify: center,
-    $align: center,
-    $direction: row
-  );
+  @include abstracts.flexContent($display: flex, $justify: center, $align: center, $direction: row);
   @include abstracts.screenContentConstraint;
   width: 100%;
   min-height: 100vh;
@@ -54,7 +49,7 @@ body:has(.settings-screen:not(.hide)) {
       font-weight: base.$font-weight-regular;
     }
 
-    [class$="-selection"] {
+    [class$='-selection'] {
       @include abstracts.flexContent(
         $display: flex,
         $justify: center,
@@ -65,7 +60,7 @@ body:has(.settings-screen:not(.hide)) {
       padding-bottom: 40px;
     }
 
-    [class$="-headline"] {
+    [class$='-headline'] {
       @include abstracts.flexContent(
         $display: flex,
         $justify: center,
@@ -76,7 +71,7 @@ body:has(.settings-screen:not(.hide)) {
       padding-bottom: 16px;
     }
 
-    [class$="-options"] {
+    [class$='-options'] {
       @include abstracts.flexContent(
         $display: flex,
         $justify: center,
@@ -94,7 +89,7 @@ body:has(.settings-screen:not(.hide)) {
         padding-right: 26px;
       }
 
-      input[type="radio"] {
+      input[type='radio'] {
         appearance: none;
         flex: 0 0 auto;
         width: 22px;
@@ -109,8 +104,8 @@ body:has(.settings-screen:not(.hide)) {
           box-shadow 0.2s ease;
       }
 
-      input[type="radio"]::after {
-        content: "";
+      input[type='radio']::after {
+        content: '';
         display: block;
         width: 10px;
         height: 10px;
@@ -121,12 +116,12 @@ body:has(.settings-screen:not(.hide)) {
         transition: transform 0.2s ease;
       }
 
-      input[type="radio"]:checked::after {
+      input[type='radio']:checked::after {
         transform: scale(1);
       }
 
-      input[type="radio"]:hover,
-      input[type="radio"]:focus-visible {
+      input[type='radio']:hover,
+      input[type='radio']:focus-visible {
         outline: none;
       }
 
@@ -147,10 +142,10 @@ body:has(.settings-screen:not(.hide)) {
       gap: 16px;
 
       .option-row::after {
-        content: "";
+        content: '';
         width: 50px;
         height: 22px;
-        background-image: url("/icons/theme_preview_line.png");
+        background-image: url('/icons/theme_preview_line.png');
         background-repeat: no-repeat;
         background-position: center;
         background-size: contain;
@@ -170,19 +165,19 @@ body:has(.settings-screen:not(.hide)) {
         opacity: 1;
       }
 
-      input[type="radio"]::after {
+      input[type='radio']::after {
         transform: scale(0);
       }
 
-      .option-row:hover input[type="radio"]::after {
+      .option-row:hover input[type='radio']::after {
         transform: scale(1);
       }
 
-      &:hover .theme-option--selected input[type="radio"]::after {
+      &:hover .theme-option--selected input[type='radio']::after {
         transform: scale(0);
       }
 
-      .option-row:hover input[type="radio"]::after {
+      .option-row:hover input[type='radio']::after {
         transform: scale(1);
       }
 
@@ -377,7 +372,7 @@ body:has(.settings-screen:not(.hide)) {
         padding-bottom: 32px;
       }
 
-      [class$="-options"] {
+      [class$='-options'] {
         flex-direction: row;
         flex-wrap: wrap;
         gap: 12px 20px;
@@ -414,12 +409,12 @@ body:has(.settings-screen:not(.hide)) {
         font-size: 20px;
       }
 
-      [class$="-selection"] {
+      [class$='-selection'] {
         gap: 12px;
         padding-bottom: 18px;
       }
 
-      [class$="-options"] {
+      [class$='-options'] {
         flex-direction: column;
         padding-left: 16px;
       }

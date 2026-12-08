@@ -1,28 +1,12 @@
 <section id="gameScreen" class="hide game-screen" aria-label="Memory game">
   <header class="game-header">
     <div class="game-score" aria-label="Player scores">
-      <div
-        id="blueScoreCard"
-        class="game-score__player"
-        aria-label="Blue player score"
-      >
-        <img
-          class="game-score__pawn"
-          src="/icons/blue_player_pawn.png"
-          alt="Blue player"
-        />
+      <div id="blueScoreCard" class="game-score__player" aria-label="Blue player score">
+        <img class="game-score__pawn" src="/icons/blue_player_pawn.png" alt="Blue player" />
         <strong id="blueScore" class="game-score__value">0</strong>
       </div>
-      <div
-        id="orangeScoreCard"
-        class="game-score__player"
-        aria-label="Orange player score"
-      >
-        <img
-          class="game-score__pawn"
-          src="/icons/orange_player_pawn.png"
-          alt="Orange player"
-        />
+      <div id="orangeScoreCard" class="game-score__player" aria-label="Orange player score">
+        <img class="game-score__pawn" src="/icons/orange_player_pawn.png" alt="Orange player" />
         <strong id="orangeScore" class="game-score__value">0</strong>
       </div>
     </div>
@@ -35,11 +19,7 @@
         alt="Blue player"
       />
     </div>
-    <button
-      id="exitGameButton"
-      class="game-exit-button secondary-button"
-      type="button"
-    >
+    <button id="exitGameButton" class="game-exit-button secondary-button" type="button">
       <img src="/icons/exit_icon.png" aria-hidden="true" />
       <span>Exit game</span>
     </button>
@@ -77,20 +57,11 @@
   <template id="memoryCardTemplate">
     <button class="memory-card" type="button">
       <span class="memory-card__inner">
-        <span
-          class="memory-card__face memory-card__face--back"
-          aria-hidden="true"
-        >
-          <img
-            class="memory-card__image memory-card__image--back"
-            aria-hidden="true"
-          />
+        <span class="memory-card__face memory-card__face--back" aria-hidden="true">
+          <img class="memory-card__image memory-card__image--back" aria-hidden="true" />
         </span>
         <span class="memory-card__face memory-card__face--front">
-          <img
-            class="memory-card__image memory-card__image--front"
-            aria-hidden="true"
-          />
+          <img class="memory-card__image memory-card__image--front" aria-hidden="true" />
         </span>
       </span>
     </button>

@@ -1,61 +1,65 @@
-const js = require("@eslint/js");
-const tseslint = require("typescript-eslint");
+const js = require('@eslint/js');
+const tseslint = require('typescript-eslint');
+const prettierPlugin = require('eslint-plugin-prettier');
+const prettierConfig = require('eslint-config-prettier');
 
 module.exports = [
   {
-    ignores: ["dist", "node_modules"],
+    ignores: ['dist', 'node_modules'],
   },
   js.configs.recommended,
   ...tseslint.configs.recommendedTypeChecked,
   ...tseslint.configs.stylisticTypeChecked,
+  prettierConfig,
   {
-    files: ["**/*.ts"],
+    files: ['**/*.ts'],
+    plugins: {
+      prettier: prettierPlugin,
+    },
     languageOptions: {
-      ecmaVersion: "latest",
+      ecmaVersion: 'latest',
       parserOptions: {
         projectService: true,
         tsconfigRootDir: __dirname,
       },
-      sourceType: "module",
+      sourceType: 'module',
     },
     rules: {
-      curly: ["error", "all"],
-      eqeqeq: ["error", "always"],
-      "no-console": "warn",
-      "no-var": "error",
-      "prefer-const": "error",
-      semi: ["error", "always"],
-      "@typescript-eslint/consistent-type-definitions": ["error", "type"],
-      "@typescript-eslint/consistent-type-imports": [
-        "error",
-        { prefer: "type-imports" },
-      ],
-      "@typescript-eslint/explicit-function-return-type": [
-        "error",
+      'prettier/prettier': 'warn',
+      curly: ['error', 'all'],
+      eqeqeq: ['error', 'always'],
+      'no-console': 'warn',
+      'no-var': 'error',
+      'prefer-const': 'error',
+      semi: ['error', 'always'],
+      '@typescript-eslint/consistent-type-definitions': ['error', 'type'],
+      '@typescript-eslint/consistent-type-imports': ['error', { prefer: 'type-imports' }],
+      '@typescript-eslint/explicit-function-return-type': [
+        'error',
         {
           allowExpressions: true,
           allowTypedFunctionExpressions: true,
         },
       ],
-      "@typescript-eslint/naming-convention": [
-        "error",
+      '@typescript-eslint/naming-convention': [
+        'error',
         {
-          selector: "typeLike",
-          format: ["PascalCase"],
+          selector: 'typeLike',
+          format: ['PascalCase'],
         },
         {
-          selector: "function",
-          format: ["camelCase"],
+          selector: 'function',
+          format: ['camelCase'],
         },
         {
-          selector: "variable",
-          format: ["camelCase", "UPPER_CASE", "PascalCase"],
-          leadingUnderscore: "allow",
+          selector: 'variable',
+          format: ['camelCase', 'UPPER_CASE', 'PascalCase'],
+          leadingUnderscore: 'allow',
         },
         {
-          selector: "parameter",
-          format: ["camelCase"],
-          leadingUnderscore: "allow",
+          selector: 'parameter',
+          format: ['camelCase'],
+          leadingUnderscore: 'allow',
         },
       ],
     },

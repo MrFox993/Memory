@@ -1,5 +1,5 @@
-@use "../base/main" as base;
-@use "../abstracts/main" as abstracts;
+@use '../base/main' as base;
+@use '../abstracts/main' as abstracts;
 
 body:has(.game-screen:not(.hide)),
 body:has(.end-screen:not(.hide)) {
@@ -133,12 +133,7 @@ body:has(.end-screen:not(.hide)) {
 }
 
 .game-board-wrap {
-  @include abstracts.flexContent(
-    $display: flex,
-    $justify: center,
-    $align: center,
-    $direction: row
-  );
+  @include abstracts.flexContent($display: flex, $justify: center, $align: center, $direction: row);
   width: min(100%, 1050px);
   height: min(100%, 1500px);
   min-width: 0;
@@ -252,12 +247,7 @@ body:has(.end-screen:not(.hide)) {
 }
 
 .quit-dialog {
-  @include abstracts.flexContent(
-    $display: flex,
-    $justify: center,
-    $align: center,
-    $direction: row
-  );
+  @include abstracts.flexContent($display: flex, $justify: center, $align: center, $direction: row);
   position: fixed;
   inset: 0;
   z-index: 20;

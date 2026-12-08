@@ -1,4 +1,4 @@
-import type { Player, ThemeAssetConfig } from "../types/game";
+import type { Player, ThemeAssetConfig } from '../types/game';
 
 /**
  * Builds an asset URL relative to the configured Vite base path.
@@ -17,13 +17,8 @@ export function getPublicAssetSrc(path: string): string {
  * @param imageName - Name suffix of the requested image file.
  * @returns Theme image URL for the current deployment base.
  */
-export function getThemeImageSrc(
-  theme: ThemeAssetConfig,
-  imageName: string,
-): string {
-  return getPublicAssetSrc(
-    `assets/${theme.directory}/${theme.filePrefix}_${imageName}.png`,
-  );
+export function getThemeImageSrc(theme: ThemeAssetConfig, imageName: string): string {
+  return getPublicAssetSrc(`assets/${theme.directory}/${theme.filePrefix}_${imageName}.png`);
 }
 
 /**
