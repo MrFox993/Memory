@@ -43,6 +43,7 @@ function updateSelectionGroup({ name, outputId }: SelectionGroup): boolean {
   const output = document.querySelector<HTMLOutputElement>(`#${outputId}`);
 
   if (!output) {
+    console.warn(`[selection] Output element not found: #${outputId}`);
     return false;
   }
 
