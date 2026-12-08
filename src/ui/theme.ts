@@ -33,8 +33,14 @@ function applyThemeColorVariables(themeColors: ThemeColorConfig): void {
   setGameThemeVariable('--game-theme-accent-text-color', themeColors.accentTextColor);
   setGameThemeVariable('--game-theme-accent-fill-color', themeColors.accentFillColor);
   setGameThemeVariable('--game-theme-accent-hovered-color', themeColors.accentHoveredColor);
-  setGameThemeVariable('--game-theme-accent-hovered-text-color', themeColors.accentHoveredTextColor);
-  setGameThemeVariable('--game-theme-accent-hovered-fill-color', themeColors.accentHoveredFillColor);
+  setGameThemeVariable(
+    '--game-theme-accent-hovered-text-color',
+    themeColors.accentHoveredTextColor
+  );
+  setGameThemeVariable(
+    '--game-theme-accent-hovered-fill-color',
+    themeColors.accentHoveredFillColor
+  );
 }
 
 /**

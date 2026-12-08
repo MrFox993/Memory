@@ -160,7 +160,7 @@ function resetGameSession(timersMod: TimersModule, screensMod: ScreensModule): v
 
 /**
  * Rebuilds the full game UI from the given settings.
- * 
+ *
  * @param settings - Validated game settings for the new session.
  * @param mods     - Pre-loaded game modules from {@link loadGameModules}.
  */

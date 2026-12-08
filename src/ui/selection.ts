@@ -100,8 +100,7 @@ export function updateBoardSizeOptionSelection(): void {
 /** Updates the theme preview image and its alternative text. */
 export function updateThemePreview(previewTheme: HTMLInputElement | null = null): void {
   const theme =
-    previewTheme ??
-    document.querySelector<HTMLInputElement>('input[name="game-themes"]:checked');
+    previewTheme ?? document.querySelector<HTMLInputElement>('input[name="game-themes"]:checked');
 
   const previewImg = domElement('themePreview') as HTMLImageElement | null;
   if (!previewImg) return;
