@@ -134,6 +134,10 @@ function resolveTurn(): void {
  * @param card - Card button selected by the player.
  */
 export function handleCardClick(card: HTMLButtonElement): void {
-  if (isCardUnavailable(card)) return;
-  if (flipCard(card)) resolveTurn();
+  if (isCardUnavailable(card)) {
+    return;
+  }
+  if (flipCard(card)) {
+    resolveTurn();
+  }
 }

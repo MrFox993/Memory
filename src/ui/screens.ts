@@ -118,13 +118,10 @@ function updateWinnerScreen(): void {
 
 /** Lazy-loads the winner screen fragment and runs the init callback once. */
 async function ensureWinnerScreenReady(): Promise<void> {
-  try {
-    await loadScreen('winner');
-  } catch (error) {
-    console.error('[screens] Failed to load winner screen:', error);
+  await loadScreen('winner');
+  if (winnerInitialized) {
     return;
   }
-  if (winnerInitialized) return;
   winnerInitCallback?.();
   winnerInitialized = true;
 }

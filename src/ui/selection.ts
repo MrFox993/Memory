@@ -43,7 +43,6 @@ function updateSelectionGroup({ name, outputId }: SelectionGroup): boolean {
   const output = document.querySelector<HTMLOutputElement>(`#${outputId}`);
 
   if (!output) {
-    console.warn(`[selection] Output element not found: #${outputId}`);
     return false;
   }
 
@@ -103,8 +102,9 @@ export function updateThemePreview(previewTheme: HTMLInputElement | null = null)
     previewTheme ?? document.querySelector<HTMLInputElement>('input[name="game-themes"]:checked');
 
   const previewImg = domElement('themePreview') as HTMLImageElement | null;
-  if (!previewImg) return;
-
+  if (!previewImg) {
+    return;
+  }
   previewImg.src = theme ? THEME_PREVIEW_MAP[theme.id] : THEME_PREVIEW_MAP.codeVibesTheme;
   previewImg.alt = theme
     ? `${theme.nextElementSibling?.textContent?.trim() ?? 'Theme'} preview image`
