@@ -187,6 +187,15 @@ body:has(.end-screen:not(.hide)) {
   perspective: 900px;
   cursor: pointer;
 
+  &:focus-visible {
+    outline: none;
+
+    .memory-card__face--back {
+      outline: 3px solid var(--game-theme-accent-color);
+      outline-offset: 3px;
+    }
+  }
+
   &__inner {
     position: relative;
     display: block;
