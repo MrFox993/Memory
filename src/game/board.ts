@@ -55,23 +55,37 @@ function configureMemoryCard(elements: MemoryCardElements, cardData: CardData): 
 }
 
 /**
+ * Clones the card template and returns the board, template and fragment or null.
+ *
+ * @param cardData - Card data used to verify board and template availability.
+ * @returns Board element, cloned fragment and card elements or null.
+ */
+function prepareCardFragment(cardData: CardData): {
+  board: HTMLElement;
+  fragment: DocumentFragment;
+  elements: MemoryCardElements;
+} | null {
+  const board = domElement('gameBoard');
+  const template = domElement('cardTemplate');
+  if (!board || !template) return null;
+
+  const fragment = template.content.cloneNode(true) as DocumentFragment;
+  const elements = getMemoryCardElements(fragment);
+  if (!elements) return null;
+
+  return { board, fragment, elements };
+}
+
+/**
  * Creates, configures and appends one memory card to the board.
  *
  * @param cardData - Generated data for the memory card.
  */
 function appendMemoryCard(cardData: CardData): void {
-  const board = domElement('gameBoard');
-  const template = domElement('cardTemplate');
-  if (!board || !template) {
-    return;
-  }
+  const prepared = prepareCardFragment(cardData);
+  if (!prepared) return;
 
-  const fragment = template.content.cloneNode(true) as DocumentFragment;
-  const elements = getMemoryCardElements(fragment);
-  if (!elements) {
-    return;
-  }
-
+  const { board, fragment, elements } = prepared;
   configureMemoryCard(elements, cardData);
   elements.card.addEventListener('click', (): void => {
     handleCardClick(elements.card);
