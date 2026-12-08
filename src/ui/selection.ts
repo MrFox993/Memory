@@ -98,15 +98,14 @@ export function updateBoardSizeOptionSelection(): void {
 
 /** Updates the theme preview image and its alternative text. */
 export function updateThemePreview(previewTheme: HTMLInputElement | null = null): void {
-  const selected = document.querySelector<HTMLInputElement>('input[name="game-themes"]:checked');
-  const theme = previewTheme ?? selected;
-  const previewImg = document.getElementById('themePreview') as HTMLImageElement;
-  if (!previewImg) {
-    return;
-  }
+  const theme =
+    previewTheme ??
+    document.querySelector<HTMLInputElement>('input[name="game-themes"]:checked');
 
-  const src = theme ? THEME_PREVIEW_MAP[theme.id] : THEME_PREVIEW_MAP.codeVibesTheme;
-  previewImg.src = src;
+  const previewImg = domElement('themePreview') as HTMLImageElement | null;
+  if (!previewImg) return;
+
+  previewImg.src = theme ? THEME_PREVIEW_MAP[theme.id] : THEME_PREVIEW_MAP.codeVibesTheme;
   previewImg.alt = theme
     ? `${theme.nextElementSibling?.textContent?.trim() ?? 'Theme'} preview image`
     : 'theme preview image';

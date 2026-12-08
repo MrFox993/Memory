@@ -21,6 +21,7 @@ const domSelectors = {
   // Settings screen
   startButton: '#startGameButton',
   settingsScreen: '#settingsScreen',
+  themePreview: '#themePreview',
 
   // Game screen
   exitGameButton: '#exitGameButton',
@@ -66,6 +67,7 @@ type DomElementMap = {
   // Settings screen
   startButton: HTMLButtonElement;
   settingsScreen: HTMLElement;
+  themePreview: HTMLElement;
 
   // Game screen
   exitGameButton: HTMLButtonElement;
