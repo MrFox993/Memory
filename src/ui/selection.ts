@@ -96,7 +96,12 @@ export function updateBoardSizeOptionSelection(): void {
   updateOptionSelection('board-size-selection', 'board-size-option--selected');
 }
 
-/** Updates the theme preview image and its alternative text. */
+/**
+ * Updates the theme preview image and its alternative text.
+ *
+ * @param previewTheme - Checked theme radio input to preview,
+ *   or null to fall back to the currently checked theme input.
+ */
 export function updateThemePreview(previewTheme: HTMLInputElement | null = null): void {
   const theme =
     previewTheme ?? document.querySelector<HTMLInputElement>('input[name="game-themes"]:checked');

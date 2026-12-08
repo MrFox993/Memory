@@ -30,37 +30,61 @@ let settingsInitialized = false;
 let gameInitialized = false;
 let winnerCallbackRegistered = false;
 
-/** Loads the settings-screen UI module on demand. */
+/** 
+ * Loads the settings-screen UI module on demand.
+ *
+ * @returns The lazily loaded {@link SelectionModule}.
+ */
 async function getSelectionModule(): Promise<SelectionModule> {
   selectionModule ??= await import('./ui/selection');
   return selectionModule;
 }
 
-/** Loads the end-screen UI module on demand. */
+/**
+ * Loads the end-screen UI module on demand.
+ *
+ * @returns The lazily loaded {@link ScreensModule}.
+ */
 async function getScreensModule(): Promise<ScreensModule> {
   screensModule ??= await import('./ui/screens');
   return screensModule;
 }
 
-/** Loads the game-board rendering module on demand. */
+/**
+ * Loads the game-board rendering module on demand.
+ *
+ * @returns The lazily loaded {@link BoardModule}.
+ */
 async function getBoardModule(): Promise<BoardModule> {
   boardModule ??= await import('./game/board');
   return boardModule;
 }
 
-/** Loads the game-header UI module on demand. */
+/**
+ * Loads the game-header UI module on demand.
+ *
+ * @returns The lazily loaded {@link GameHeaderModule}.
+ */
 async function getGameHeaderModule(): Promise<GameHeaderModule> {
   gameHeaderModule ??= await import('./ui/game-header');
   return gameHeaderModule;
 }
 
-/** Loads the theme-color UI module on demand. */
+/**
+ * Loads the theme-color UI module on demand.
+ *
+ * @returns The lazily loaded {@link ThemeModule}.
+ */
 async function getThemeModule(): Promise<ThemeModule> {
   themeModule ??= await import('./ui/theme');
   return themeModule;
 }
 
-/** Loads the game-timer module on demand. */
+/**
+ * Loads the game-timer module on demand.
+ *
+ * @returns The lazily loaded {@link TimersModule}.
+ */
 async function getTimersModule(): Promise<TimersModule> {
   timersModule ??= await import('./game/timers');
   return timersModule;
