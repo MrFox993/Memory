@@ -16,6 +16,7 @@ type BoardModule = typeof BoardNamespace;
 type GameHeaderModule = typeof GameHeaderNamespace;
 type ThemeModule = typeof ThemeNamespace;
 type TimersModule = typeof TimersNamespace;
+type GameModules = Awaited<ReturnType<typeof loadGameModules>>;
 
 let selectionModule: SelectionModule | null = null;
 let screensModule: ScreensModule | null = null;
@@ -135,6 +136,48 @@ function ensureWinnerCallbackRegistered(screensMod: ScreensModule): void {
 }
 
 /**
+ * Loads all modules required to run a game session.
+ *
+ * @returns A tuple of the five modules needed by {@link initializeGame}.
+ */
+async function loadGameModules(): Promise<
+  [BoardModule, GameHeaderModule, ThemeModule, TimersModule, ScreensModule]
+> {
+  return Promise.all([
+    getBoardModule(),
+    getGameHeaderModule(),
+    getThemeModule(),
+    getTimersModule(),
+    getScreensModule(),
+  ]);
+}
+
+/** Clears timers and end-screen state before starting a new game session. */
+function resetGameSession(timersMod: TimersModule, screensMod: ScreensModule): void {
+  timersMod.clearEndScreenTimers();
+  screensMod.resetEndScreens();
+}
+
+/**
+ * Rebuilds the full game UI from the given settings.
+ * 
+ * @param settings - Validated game settings for the new session.
+ * @param mods     - Pre-loaded game modules from {@link loadGameModules}.
+ */
+function applyGameSession(
+  settings: ReturnType<SelectionModule['getSelectedGameSettings']> & object,
+  mods: GameModules
+): void {
+  const [boardMod, headerMod, themeMod, timersMod, screensMod] = mods;
+  resetGameSession(timersMod, screensMod);
+  resetGameState(settings);
+  themeMod.applyThemeColors(settings.themeId);
+  boardMod.renderGameBoard(settings);
+  headerMod.updateGameHeader();
+  screensMod.showScreen(domElement('gameScreen'), domElement('settingsScreen'));
+}
+
+/**
  * Resets and rebuilds the full game UI from the given settings.
  *
  * @param settings - The validated game settings used to configure the new game.
@@ -142,22 +185,9 @@ function ensureWinnerCallbackRegistered(screensMod: ScreensModule): void {
 async function initializeGame(
   settings: ReturnType<SelectionModule['getSelectedGameSettings']> & object
 ): Promise<void> {
-  const [boardMod, headerMod, themeMod, timersMod, screensMod] = await Promise.all([
-    getBoardModule(),
-    getGameHeaderModule(),
-    getThemeModule(),
-    getTimersModule(),
-    getScreensModule(),
-  ]);
-
-  ensureWinnerCallbackRegistered(screensMod);
-  timersMod.clearEndScreenTimers();
-  screensMod.resetEndScreens();
-  resetGameState(settings);
-  themeMod.applyThemeColors(settings.themeId);
-  boardMod.renderGameBoard(settings);
-  headerMod.updateGameHeader();
-  screensMod.showScreen(domElement('gameScreen'), domElement('settingsScreen'));
+  const mods = await loadGameModules();
+  ensureWinnerCallbackRegistered(mods[4]);
+  applyGameSession(settings, mods);
 }
 
 /** Opens the quit confirmation dialog and moves focus into it. */
