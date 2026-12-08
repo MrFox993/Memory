@@ -104,28 +104,36 @@ function handleNonMatchingCards(): void {
 }
 
 /**
- * Handles selection, match checking and turn flow for a clicked memory card.
+ * Flips the card and returns true when a second card has now been selected.
  *
  * @param card - Card button selected by the player.
+ * @returns True when two cards are now flipped and ready to compare.
  */
-export function handleCardClick(card: HTMLButtonElement): void {
-  if (isCardUnavailable(card)) {
-    return;
-  }
-
+function flipCard(card: HTMLButtonElement): boolean {
   card.classList.add('memory-card--flipped');
   gameState.flippedCards.push(card);
+  return gameState.flippedCards.length === CARDS_PER_PAIR;
+}
 
-  if (gameState.flippedCards.length !== CARDS_PER_PAIR) {
-    return;
-  }
-
+/**
+ * Compares the two flipped cards and resolves the current turn.
+ */
+function resolveTurn(): void {
   const [firstCard, secondCard] = gameState.flippedCards;
   const isMatch = firstCard.dataset.pairId === secondCard.dataset.pairId;
-
   if (isMatch) {
     finishMatch();
   } else {
     handleNonMatchingCards();
   }
+}
+
+/**
+ * Handles selection, match checking and turn flow for a clicked memory card.
+ *
+ * @param card - Card button selected by the player.
+ */
+export function handleCardClick(card: HTMLButtonElement): void {
+  if (isCardUnavailable(card)) return;
+  if (flipCard(card)) resolveTurn();
 }
