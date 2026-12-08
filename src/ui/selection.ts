@@ -123,22 +123,38 @@ function getCheckedInput(groupName: string): HTMLInputElement | null {
 }
 
 /**
+ * Reads all three checked radio inputs for the game settings form.
+ *
+ * @returns Tuple of checked inputs or null when any selection is missing.
+ */
+function getCheckedSettingsInputs(): [HTMLInputElement, HTMLInputElement, HTMLInputElement] | null {
+  const theme = getCheckedInput('game-themes');
+  const player = getCheckedInput('player-selection');
+  const boardSize = getCheckedInput('board-size-selection');
+
+  if (!theme || !player || !boardSize) {
+    return null;
+  }
+
+  return [theme, player, boardSize];
+}
+
+/**
  * Reads the currently selected game settings from the form controls.
  *
  * @returns Selected settings or null if a required selection is missing.
  */
 export function getSelectedGameSettings(): GameSettings | null {
-  const selectedTheme = getCheckedInput('game-themes');
-  const selectedPlayer = getCheckedInput('player-selection');
-  const selectedBoardSize = getCheckedInput('board-size-selection');
-
-  if (!selectedTheme || !selectedPlayer || !selectedBoardSize) {
+  const inputs = getCheckedSettingsInputs();
+  if (!inputs) {
     return null;
   }
 
+  const [theme, player, boardSize] = inputs;
+
   return {
-    themeId: selectedTheme.id,
-    player: PLAYER_MAP[selectedPlayer.id],
-    boardSize: BOARD_SIZE_MAP[selectedBoardSize.id],
+    themeId: theme.id,
+    player: PLAYER_MAP[player.id],
+    boardSize: BOARD_SIZE_MAP[boardSize.id],
   };
 }
