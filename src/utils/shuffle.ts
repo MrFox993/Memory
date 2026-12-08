@@ -1,4 +1,4 @@
-import { SHUFFLE_RANDOM_OFFSET } from "../constants/game-config";
+import { SHUFFLE_RANDOM_OFFSET } from '../constants/game-config';
 
 /**
  * Returns a shuffled copy of the provided items.

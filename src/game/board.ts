@@ -1,8 +1,8 @@
-import { DISPLAY_NUMBER_OFFSET } from "../constants/game-config";
-import { domElement } from "../dom/dom-elements";
-import type { CardData, GameSettings, MemoryCardElements } from "../types/game";
-import { createCards } from "./card-factory";
-import { handleCardClick } from "./game-logic";
+import { DISPLAY_NUMBER_OFFSET } from '../constants/game-config';
+import { domElement } from '../dom/dom-elements';
+import type { CardData, GameSettings, MemoryCardElements } from '../types/game';
+import { createCards } from './card-factory';
+import { handleCardClick } from './game-logic';
 
 /**
  * Clears the game board and applies board-size and theme metadata.
@@ -10,12 +10,12 @@ import { handleCardClick } from "./game-logic";
  * @param settings - Settings of the current game round.
  */
 function resetGameBoardElement(settings: GameSettings): void {
-  const board = domElement("gameBoard");
+  const board = domElement('gameBoard');
   if (!board) {
     return;
   }
 
-  board.innerHTML = "";
+  board.innerHTML = '';
   board.className = `game-board game-board--${settings.boardSize}`;
   board.dataset.theme = settings.themeId;
 }
@@ -26,16 +26,10 @@ function resetGameBoardElement(settings: GameSettings): void {
  * @param fragment - Cloned memory card template content.
  * @returns Card elements or null if the template is incomplete.
  */
-function getMemoryCardElements(
-  fragment: DocumentFragment,
-): MemoryCardElements | null {
-  const card = fragment.querySelector<HTMLButtonElement>(".memory-card");
-  const backImage = fragment.querySelector<HTMLImageElement>(
-    ".memory-card__image--back",
-  );
-  const frontImage = fragment.querySelector<HTMLImageElement>(
-    ".memory-card__image--front",
-  );
+function getMemoryCardElements(fragment: DocumentFragment): MemoryCardElements | null {
+  const card = fragment.querySelector<HTMLButtonElement>('.memory-card');
+  const backImage = fragment.querySelector<HTMLImageElement>('.memory-card__image--back');
+  const frontImage = fragment.querySelector<HTMLImageElement>('.memory-card__image--front');
 
   if (!card || !backImage || !frontImage) {
     return null;
@@ -49,14 +43,11 @@ function getMemoryCardElements(
  * @param elements - DOM elements of the card template clone.
  * @param cardData - Generated data for the memory card.
  */
-function configureMemoryCard(
-  elements: MemoryCardElements,
-  cardData: CardData,
-): void {
+function configureMemoryCard(elements: MemoryCardElements, cardData: CardData): void {
   elements.card.dataset.pairId = String(cardData.pairId);
   elements.card.setAttribute(
-    "aria-label",
-    `Hidden memory card ${cardData.id + DISPLAY_NUMBER_OFFSET}`,
+    'aria-label',
+    `Hidden memory card ${cardData.id + DISPLAY_NUMBER_OFFSET}`
   );
   elements.backImage.src = cardData.deckImageSrc;
   elements.frontImage.src = cardData.frontImageSrc;
@@ -69,8 +60,8 @@ function configureMemoryCard(
  * @param cardData - Generated data for the memory card.
  */
 function appendMemoryCard(cardData: CardData): void {
-  const board = domElement("gameBoard");
-  const template = domElement("cardTemplate");
+  const board = domElement('gameBoard');
+  const template = domElement('cardTemplate');
   if (!board || !template) {
     return;
   }
@@ -82,7 +73,7 @@ function appendMemoryCard(cardData: CardData): void {
   }
 
   configureMemoryCard(elements, cardData);
-  elements.card.addEventListener("click", (): void => {
+  elements.card.addEventListener('click', (): void => {
     handleCardClick(elements.card);
   });
   board.appendChild(fragment);
@@ -94,7 +85,7 @@ function appendMemoryCard(cardData: CardData): void {
  * @param settings - Settings that define the board size and theme.
  */
 export function renderGameBoard(settings: GameSettings): void {
-  if (!domElement("gameBoard") || !domElement("cardTemplate")) {
+  if (!domElement('gameBoard') || !domElement('cardTemplate')) {
     return;
   }
 

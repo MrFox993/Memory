@@ -1,13 +1,13 @@
 /* Screen registry and mount point ------------------------------- */
 
 const SCREEN_HTML_LOADERS: Record<ScreenName, ScreenHtmlLoader> = {
-  settings: () => import("../screens/settings-screen.html?raw"),
-  game: () => import("../screens/game-screen.html?raw"),
-  gameOver: () => import("../screens/game-over-screen.html?raw"),
-  winner: () => import("../screens/winner-screen.html?raw"),
+  settings: () => import('../screens/settings-screen.html?raw'),
+  game: () => import('../screens/game-screen.html?raw'),
+  gameOver: () => import('../screens/game-over-screen.html?raw'),
+  winner: () => import('../screens/winner-screen.html?raw'),
 };
 
-const APP_MOUNT_ID = "app";
+const APP_MOUNT_ID = 'app';
 const loadedScreens = new Set<ScreenName>();
 
 /**
@@ -25,7 +25,7 @@ const PUBLIC_ASSET_ATTRIBUTE_PATTERN = /(src|href)="\/(?!\/)/g;
  */
 
 /** Identifier of a lazy-loadable screen. */
-export type ScreenName = "settings" | "game" | "gameOver" | "winner";
+export type ScreenName = 'settings' | 'game' | 'gameOver' | 'winner';
 
 type ScreenHtmlLoader = () => Promise<{ default: string }>;
 
@@ -53,7 +53,7 @@ function getAppMount(): HTMLElement {
  */
 function rewriteAssetPaths(html: string): string {
   const base = import.meta.env.BASE_URL;
-  if (base === "/") {
+  if (base === '/') {
     return html;
   }
   return html.replace(PUBLIC_ASSET_ATTRIBUTE_PATTERN, `$1="${base}`);
@@ -66,7 +66,7 @@ function rewriteAssetPaths(html: string): string {
  */
 function injectScreenHtml(html: string): void {
   const mount = getAppMount();
-  const template = document.createElement("template");
+  const template = document.createElement('template');
   template.innerHTML = rewriteAssetPaths(html.trim());
   mount.append(template.content);
 }

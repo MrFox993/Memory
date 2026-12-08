@@ -3,9 +3,9 @@ import {
   PLAYER_MAP,
   SELECTION_GROUPS,
   THEME_PREVIEW_MAP,
-} from "../constants/game-config";
-import { domElement } from "../dom/dom-elements";
-import type { GameSettings, SelectionGroup } from "../types/game";
+} from '../constants/game-config';
+import { domElement } from '../dom/dom-elements';
+import type { GameSettings, SelectionGroup } from '../types/game';
 
 /**
  * Finds the selected radio input for a given group name.
@@ -14,9 +14,7 @@ import type { GameSettings, SelectionGroup } from "../types/game";
  * @returns Selected radio input or null when no option is selected.
  */
 function getSelectedRadioInput(name: string): HTMLInputElement | null {
-  return document.querySelector<HTMLInputElement>(
-    `input[name="${name}"]:checked`,
-  );
+  return document.querySelector<HTMLInputElement>(`input[name="${name}"]:checked`);
 }
 
 /**
@@ -26,18 +24,12 @@ function getSelectedRadioInput(name: string): HTMLInputElement | null {
  * @param output - Output element that displays the selected value.
  * @param selected - Selected radio input or null when the group is incomplete.
  */
-function updateSelectionOutput(
-  output: HTMLOutputElement,
-  selected: HTMLInputElement | null,
-): void {
-  const selectedText = selected?.nextElementSibling?.textContent?.trim() ?? "";
+function updateSelectionOutput(output: HTMLOutputElement, selected: HTMLInputElement | null): void {
+  const selectedText = selected?.nextElementSibling?.textContent?.trim() ?? '';
 
   output.value = selectedText;
-  output.textContent = (selectedText || output.dataset.placeholder) ?? "";
-  output.classList.toggle(
-    "selection-overview__item--selected",
-    Boolean(selected),
-  );
+  output.textContent = (selectedText || output.dataset.placeholder) ?? '';
+  output.classList.toggle('selection-overview__item--selected', Boolean(selected));
 }
 
 /**
@@ -65,7 +57,7 @@ export function updateSelectionOverview(): void {
   const groupCompletionStates = SELECTION_GROUPS.map(updateSelectionGroup);
   const allGroupsSelected = groupCompletionStates.every(Boolean);
 
-  const button = domElement("startButton");
+  const button = domElement('startButton');
   if (button) {
     button.disabled = !allGroupsSelected;
   }
@@ -91,41 +83,33 @@ function updateOptionSelection(groupName: string, selectedClass: string): void {
 
 /** Updates the selected visual state of all theme radio options. */
 export function updateThemeOptionSelection(): void {
-  updateOptionSelection("game-themes", "theme-option--selected");
+  updateOptionSelection('game-themes', 'theme-option--selected');
 }
 
 /** Updates the selected visual state of all player radio options. */
 export function updatePlayerOptionSelection(): void {
-  updateOptionSelection("player-selection", "player-option--selected");
+  updateOptionSelection('player-selection', 'player-option--selected');
 }
 
 /** Updates the selected visual state of all board-size radio options. */
 export function updateBoardSizeOptionSelection(): void {
-  updateOptionSelection("board-size-selection", "board-size-option--selected");
+  updateOptionSelection('board-size-selection', 'board-size-option--selected');
 }
 
 /** Updates the theme preview image and its alternative text. */
-export function updateThemePreview(
-  previewTheme: HTMLInputElement | null = null,
-): void {
-  const selected = document.querySelector<HTMLInputElement>(
-    'input[name="game-themes"]:checked',
-  );
+export function updateThemePreview(previewTheme: HTMLInputElement | null = null): void {
+  const selected = document.querySelector<HTMLInputElement>('input[name="game-themes"]:checked');
   const theme = previewTheme ?? selected;
-  const previewImg = document.getElementById(
-    "themePreview",
-  ) as HTMLImageElement;
+  const previewImg = document.getElementById('themePreview') as HTMLImageElement;
   if (!previewImg) {
     return;
   }
 
-  const src = theme
-    ? THEME_PREVIEW_MAP[theme.id]
-    : THEME_PREVIEW_MAP.codeVibesTheme;
+  const src = theme ? THEME_PREVIEW_MAP[theme.id] : THEME_PREVIEW_MAP.codeVibesTheme;
   previewImg.src = src;
   previewImg.alt = theme
-    ? `${theme.nextElementSibling?.textContent?.trim() ?? "Theme"} preview image`
-    : "theme preview image";
+    ? `${theme.nextElementSibling?.textContent?.trim() ?? 'Theme'} preview image`
+    : 'theme preview image';
 }
 
 /**
@@ -135,13 +119,13 @@ export function updateThemePreview(
  */
 export function getSelectedGameSettings(): GameSettings | null {
   const selectedTheme = document.querySelector<HTMLInputElement>(
-    'input[name="game-themes"]:checked',
+    'input[name="game-themes"]:checked'
   );
   const selectedPlayer = document.querySelector<HTMLInputElement>(
-    'input[name="player-selection"]:checked',
+    'input[name="player-selection"]:checked'
   );
   const selectedBoardSize = document.querySelector<HTMLInputElement>(
-    'input[name="board-size-selection"]:checked',
+    'input[name="board-size-selection"]:checked'
   );
 
   if (!selectedTheme || !selectedPlayer || !selectedBoardSize) {

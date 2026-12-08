@@ -1,5 +1,5 @@
 /** One of the two playable memory game players. */
-export type Player = "blue" | "orange";
+export type Player = 'blue' | 'orange';
 
 /** User-selected settings for one memory game round. */
 export type GameSettings = {

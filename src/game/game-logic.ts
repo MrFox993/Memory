@@ -5,24 +5,23 @@ import {
   GAME_OVER_EXIT_DELAY_MS,
   RESET_TURN_DELAY_MS,
   WINNER_SCREEN_DELAY_MS,
-} from "../constants/game-config";
-import { domElement } from "../dom/dom-elements";
-import { showGameOverScreen, showWinnerScreen } from "../ui/screens";
-import { updateGameHeader } from "../ui/game-header";
-import { gameState } from "./game-state";
-import { setGameTimer } from "./timers";
+} from '../constants/game-config';
+import { domElement } from '../dom/dom-elements';
+import { showGameOverScreen, showWinnerScreen } from '../ui/screens';
+import { updateGameHeader } from '../ui/game-header';
+import { gameState } from './game-state';
+import { setGameTimer } from './timers';
 
 /** Switches the active player and refreshes the game header. */
 function switchPlayer(): void {
-  gameState.activePlayer =
-    gameState.activePlayer === "blue" ? "orange" : "blue";
+  gameState.activePlayer = gameState.activePlayer === 'blue' ? 'orange' : 'blue';
   updateGameHeader();
 }
 
 /** Flips non-matching cards back and passes the turn to the next player. */
 function resetTurn(): void {
   gameState.flippedCards.forEach((card): void => {
-    card.classList.remove("memory-card--flipped");
+    card.classList.remove('memory-card--flipped');
   });
   gameState.flippedCards = [];
   gameState.isBoardLocked = false;
@@ -35,16 +34,16 @@ function finishGame(): void {
   void showGameOverScreen();
 
   const gameOverExitTimeoutId = window.setTimeout((): void => {
-    domElement("gameOverPanel")?.classList.add("end-screen__panel--exit-up");
+    domElement('gameOverPanel')?.classList.add('end-screen__panel--exit-up');
     setGameTimer(
-      "winnerScreen",
+      'winnerScreen',
       window.setTimeout((): void => {
         void showWinnerScreen();
-      }, WINNER_SCREEN_DELAY_MS),
+      }, WINNER_SCREEN_DELAY_MS)
     );
   }, GAME_OVER_EXIT_DELAY_MS);
 
-  setGameTimer("gameOverExit", gameOverExitTimeoutId);
+  setGameTimer('gameOverExit', gameOverExitTimeoutId);
 }
 
 /**
@@ -55,15 +54,14 @@ function finishGame(): void {
 function isGameComplete(): boolean {
   return Boolean(
     gameState.currentSettings &&
-    gameState.matchedPairs ===
-      gameState.currentSettings.boardSize / CARDS_PER_PAIR,
+    gameState.matchedPairs === gameState.currentSettings.boardSize / CARDS_PER_PAIR
   );
 }
 
 /** Marks the currently flipped cards as permanently matched. */
 function markMatchedCards(): void {
   gameState.flippedCards.forEach((card): void => {
-    card.classList.add("memory-card--matched");
+    card.classList.add('memory-card--matched');
     card.disabled = true;
   });
 }
@@ -82,10 +80,7 @@ function finishMatch(): void {
   }
 
   gameState.isBoardLocked = true;
-  setGameTimer(
-    "finishGame",
-    window.setTimeout(finishGame, FINISH_GAME_DELAY_MS),
-  );
+  setGameTimer('finishGame', window.setTimeout(finishGame, FINISH_GAME_DELAY_MS));
 }
 
 /**
@@ -97,15 +92,15 @@ function finishMatch(): void {
 function isCardUnavailable(card: HTMLButtonElement): boolean {
   return (
     gameState.isBoardLocked ||
-    card.classList.contains("memory-card--flipped") ||
-    card.classList.contains("memory-card--matched")
+    card.classList.contains('memory-card--flipped') ||
+    card.classList.contains('memory-card--matched')
   );
 }
 
 /** Locks the board and schedules non-matching cards to flip back. */
 function handleNonMatchingCards(): void {
   gameState.isBoardLocked = true;
-  setGameTimer("resetTurn", window.setTimeout(resetTurn, RESET_TURN_DELAY_MS));
+  setGameTimer('resetTurn', window.setTimeout(resetTurn, RESET_TURN_DELAY_MS));
 }
 
 /**
@@ -118,7 +113,7 @@ export function handleCardClick(card: HTMLButtonElement): void {
     return;
   }
 
-  card.classList.add("memory-card--flipped");
+  card.classList.add('memory-card--flipped');
   gameState.flippedCards.push(card);
 
   if (gameState.flippedCards.length !== CARDS_PER_PAIR) {

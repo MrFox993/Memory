@@ -1,4 +1,4 @@
-import type { Player } from "../types/game";
+import type { Player } from '../types/game';
 
 /**
  * Converts a player id into a human-readable label.
@@ -7,5 +7,5 @@ import type { Player } from "../types/game";
  * @returns Capitalized player label.
  */
 export function getPlayerLabel(player: Player): string {
-  return player === "blue" ? "Blue" : "Orange";
+  return player === 'blue' ? 'Blue' : 'Orange';
 }

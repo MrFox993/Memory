@@ -15,40 +15,40 @@
 
 const domSelectors = {
   // Start screen
-  showSettingsButton: "#showSettingsButton",
-  startScreen: "#startScreen",
+  showSettingsButton: '#showSettingsButton',
+  startScreen: '#startScreen',
 
   // Settings screen
-  startButton: "#startGameButton",
-  settingsScreen: "#settingsScreen",
+  startButton: '#startGameButton',
+  settingsScreen: '#settingsScreen',
 
   // Game screen
-  exitGameButton: "#exitGameButton",
-  gameScreen: "#gameScreen",
-  gameBoard: "#gameBoard",
-  cardTemplate: "#memoryCardTemplate",
-  activePlayerDisplay: "#activePlayerDisplay",
-  activePlayerPawn: "#activePlayerPawn",
-  blueScoreElement: "#blueScore",
-  orangeScoreElement: "#orangeScore",
-  blueScoreCard: "#blueScoreCard",
-  orangeScoreCard: "#orangeScoreCard",
-  quitGameDialog: "#quitGameDialog",
-  backToGameButton: "#backToGameButton",
-  confirmQuitGameButton: "#confirmQuitGameButton",
+  exitGameButton: '#exitGameButton',
+  gameScreen: '#gameScreen',
+  gameBoard: '#gameBoard',
+  cardTemplate: '#memoryCardTemplate',
+  activePlayerDisplay: '#activePlayerDisplay',
+  activePlayerPawn: '#activePlayerPawn',
+  blueScoreElement: '#blueScore',
+  orangeScoreElement: '#orangeScore',
+  blueScoreCard: '#blueScoreCard',
+  orangeScoreCard: '#orangeScoreCard',
+  quitGameDialog: '#quitGameDialog',
+  backToGameButton: '#backToGameButton',
+  confirmQuitGameButton: '#confirmQuitGameButton',
 
   // Game-over screen
-  gameOverScreen: "#gameOverScreen",
-  gameOverPanel: "#gameOverPanel",
-  finalBlueScoreElement: "#finalBlueScore",
-  finalOrangeScoreElement: "#finalOrangeScore",
+  gameOverScreen: '#gameOverScreen',
+  gameOverPanel: '#gameOverPanel',
+  finalBlueScoreElement: '#finalBlueScore',
+  finalOrangeScoreElement: '#finalOrangeScore',
 
   // Winner screen
-  winnerScreen: "#winnerScreen",
-  winnerStatusElement: "#winnerStatus",
-  winnerImageElement: "#winnerImage",
-  winnerConfettiElement: "#winnerConfetti",
-  backToStartButton: "#backToStartButton",
+  winnerScreen: '#winnerScreen',
+  winnerStatusElement: '#winnerStatus',
+  winnerImageElement: '#winnerImage',
+  winnerConfettiElement: '#winnerConfetti',
+  backToStartButton: '#backToStartButton',
 } as const;
 
 /**
@@ -112,8 +112,6 @@ export type DomElementKey = keyof DomElementMap;
  * @returns The strongly-typed element for the given `key`, or `null` if no
  *   matching element exists in the current document.
  */
-export function domElement<K extends DomElementKey>(
-  key: K,
-): DomElementMap[K] | null {
+export function domElement<K extends DomElementKey>(key: K): DomElementMap[K] | null {
   return document.querySelector<DomElementMap[K]>(domSelectors[key]);
 }

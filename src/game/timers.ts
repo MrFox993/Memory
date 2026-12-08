@@ -1,6 +1,5 @@
 /** Names of timeout handles used during game and end-screen flow. */
-export type TimerName =
-  "resetTurn" | "finishGame" | "gameOverExit" | "winnerScreen";
+export type TimerName = 'resetTurn' | 'finishGame' | 'gameOverExit' | 'winnerScreen';
 
 /** Stores active timeout ids by their timer purpose. */
 type TimerState = Record<TimerName, number | undefined>;

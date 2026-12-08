@@ -1,9 +1,4 @@
-import type {
-  Player,
-  SelectionGroup,
-  ThemeAssetConfig,
-  ThemeColorConfig,
-} from "../types/game";
+import type { Player, SelectionGroup, ThemeAssetConfig, ThemeColorConfig } from '../types/game';
 
 /* Numeric game constants ---------------------------------------- */
 /* Low-level helper values used by card generation, scoring and     */
@@ -29,39 +24,39 @@ export const WINNER_SCREEN_DELAY_MS = 500;
 
 /** Radio groups that must be selected before the game can start. */
 export const SELECTION_GROUPS: readonly SelectionGroup[] = [
-  { name: "game-themes", outputId: "selectedTheme" },
-  { name: "player-selection", outputId: "selectedPlayer" },
-  { name: "board-size-selection", outputId: "selectedBoardSize" },
+  { name: 'game-themes', outputId: 'selectedTheme' },
+  { name: 'player-selection', outputId: 'selectedPlayer' },
+  { name: 'board-size-selection', outputId: 'selectedBoardSize' },
 ];
 
 /** Preview image paths keyed by theme input id. */
 export const THEME_PREVIEW_MAP: Record<string, string> = {
-  codeVibesTheme: "assets/code_vibes_theme_preview.png",
-  gamingTheme: "assets/gaming_theme_preview.png",
-  DAProjectTheme: "assets/da_projects_theme_preview.png",
-  foodsTheme: "assets/foods_theme_preview.png",
+  codeVibesTheme: 'assets/code_vibes_theme_preview.png',
+  gamingTheme: 'assets/gaming_theme_preview.png',
+  DAProjectTheme: 'assets/da_projects_theme_preview.png',
+  foodsTheme: 'assets/foods_theme_preview.png',
 };
 
 /** Card asset configuration keyed by theme input id. */
 export const THEME_ASSET_MAP: Record<string, ThemeAssetConfig> = {
   codeVibesTheme: {
-    directory: "code_vibes_theme",
-    filePrefix: "code_vibes_theme",
+    directory: 'code_vibes_theme',
+    filePrefix: 'code_vibes_theme',
     imageCount: 18,
   },
   gamingTheme: {
-    directory: "games_theme",
-    filePrefix: "games_theme",
+    directory: 'games_theme',
+    filePrefix: 'games_theme',
     imageCount: 18,
   },
   DAProjectTheme: {
-    directory: "da_projects_theme",
-    filePrefix: "da_projects_theme",
+    directory: 'da_projects_theme',
+    filePrefix: 'da_projects_theme',
     imageCount: 18,
   },
   foodsTheme: {
-    directory: "foods_theme",
-    filePrefix: "foods_theme",
+    directory: 'foods_theme',
+    filePrefix: 'foods_theme',
     imageCount: 18,
   },
 };
@@ -69,36 +64,36 @@ export const THEME_ASSET_MAP: Record<string, ThemeAssetConfig> = {
 /** CSS theme color configuration keyed by theme input id. */
 export const THEME_COLOR_MAP: Record<string, ThemeColorConfig> = {
   codeVibesTheme: {
-    accentColor: "#4DD5BC",
-    accentTextColor: "#ffffff",
-    accentFillColor: "#303131",
-    accentHoveredColor: "#3ABCA4",
-    accentHoveredTextColor: "#ffffff",
-    accentHoveredFillColor: "#66CFBCB2",
+    accentColor: '#4DD5BC',
+    accentTextColor: '#ffffff',
+    accentFillColor: '#303131',
+    accentHoveredColor: '#3ABCA4',
+    accentHoveredTextColor: '#ffffff',
+    accentHoveredFillColor: '#66CFBCB2',
   },
   gamingTheme: {
-    accentColor: "#ED1B76",
-    accentTextColor: "#ffffff",
-    accentFillColor: "#294F60",
-    accentHoveredColor: "#E71C4F",
-    accentHoveredTextColor: "#ED1B76",
-    accentHoveredFillColor: "#ffffff",
+    accentColor: '#ED1B76',
+    accentTextColor: '#ffffff',
+    accentFillColor: '#294F60',
+    accentHoveredColor: '#E71C4F',
+    accentHoveredTextColor: '#ED1B76',
+    accentHoveredFillColor: '#ffffff',
   },
   DAProjectTheme: {
-    accentColor: "#BFE5F2",
-    accentTextColor: "#1E7594",
-    accentFillColor: "#BFE5F2",
-    accentHoveredColor: "#1E7594",
-    accentHoveredTextColor: "#ffffff",
-    accentHoveredFillColor: "#1E7594",
+    accentColor: '#BFE5F2',
+    accentTextColor: '#1E7594',
+    accentFillColor: '#BFE5F2',
+    accentHoveredColor: '#1E7594',
+    accentHoveredTextColor: '#ffffff',
+    accentHoveredFillColor: '#1E7594',
   },
   foodsTheme: {
-    accentColor: "#F3832D",
-    accentTextColor: "#FFFFFF",
-    accentFillColor: "#FFAB3E",
-    accentHoveredColor: "#F3832D",
-    accentHoveredTextColor: "#ffffff",
-    accentHoveredFillColor: "#F3832D",
+    accentColor: '#F3832D',
+    accentTextColor: '#FFFFFF',
+    accentFillColor: '#FFAB3E',
+    accentHoveredColor: '#F3832D',
+    accentHoveredTextColor: '#ffffff',
+    accentHoveredFillColor: '#F3832D',
   },
 };
 
@@ -111,6 +106,6 @@ export const BOARD_SIZE_MAP: Record<string, number> = {
 
 /** Player values keyed by player-selection input id. */
 export const PLAYER_MAP: Record<string, Player> = {
-  bluePlayer: "blue",
-  orangePlayer: "orange",
+  bluePlayer: 'blue',
+  orangePlayer: 'orange',
 };

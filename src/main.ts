@@ -1,18 +1,14 @@
-import "./styles/main.scss";
+import './styles/main.scss';
 
-import { domElement } from "./dom/dom-elements";
-import {
-  gameState,
-  resetGameProgress,
-  resetGameState,
-} from "./game/game-state";
-import { loadScreen } from "./ui/screen-loader";
-import type * as SelectionNamespace from "./ui/selection";
-import type * as ScreensNamespace from "./ui/screens";
-import type * as BoardNamespace from "./game/board";
-import type * as GameHeaderNamespace from "./ui/game-header";
-import type * as ThemeNamespace from "./ui/theme";
-import type * as TimersNamespace from "./game/timers";
+import { domElement } from './dom/dom-elements';
+import { gameState, resetGameProgress, resetGameState } from './game/game-state';
+import { loadScreen } from './ui/screen-loader';
+import type * as SelectionNamespace from './ui/selection';
+import type * as ScreensNamespace from './ui/screens';
+import type * as BoardNamespace from './game/board';
+import type * as GameHeaderNamespace from './ui/game-header';
+import type * as ThemeNamespace from './ui/theme';
+import type * as TimersNamespace from './game/timers';
 
 type SelectionModule = typeof SelectionNamespace;
 type ScreensModule = typeof ScreensNamespace;
@@ -35,37 +31,37 @@ let winnerCallbackRegistered = false;
 
 /** Loads the settings-screen UI module on demand. */
 async function getSelectionModule(): Promise<SelectionModule> {
-  selectionModule ??= await import("./ui/selection");
+  selectionModule ??= await import('./ui/selection');
   return selectionModule;
 }
 
 /** Loads the end-screen UI module on demand. */
 async function getScreensModule(): Promise<ScreensModule> {
-  screensModule ??= await import("./ui/screens");
+  screensModule ??= await import('./ui/screens');
   return screensModule;
 }
 
 /** Loads the game-board rendering module on demand. */
 async function getBoardModule(): Promise<BoardModule> {
-  boardModule ??= await import("./game/board");
+  boardModule ??= await import('./game/board');
   return boardModule;
 }
 
 /** Loads the game-header UI module on demand. */
 async function getGameHeaderModule(): Promise<GameHeaderModule> {
-  gameHeaderModule ??= await import("./ui/game-header");
+  gameHeaderModule ??= await import('./ui/game-header');
   return gameHeaderModule;
 }
 
 /** Loads the theme-color UI module on demand. */
 async function getThemeModule(): Promise<ThemeModule> {
-  themeModule ??= await import("./ui/theme");
+  themeModule ??= await import('./ui/theme');
   return themeModule;
 }
 
 /** Loads the game-timer module on demand. */
 async function getTimersModule(): Promise<TimersModule> {
-  timersModule ??= await import("./game/timers");
+  timersModule ??= await import('./game/timers');
   return timersModule;
 }
 
@@ -87,7 +83,7 @@ function resetEndScreensIfLoaded(): void {
  */
 async function showScreenLazy(
   screenToShow: HTMLElement | null,
-  screenToHide: HTMLElement | null,
+  screenToHide: HTMLElement | null
 ): Promise<void> {
   const { showScreen } = await getScreensModule();
   showScreen(screenToShow, screenToHide);
@@ -95,23 +91,17 @@ async function showScreenLazy(
 
 /** Binds the game screen listeners (exit button and quit dialog). */
 function bindGameListeners(): void {
-  domElement("exitGameButton")?.addEventListener("click", openQuitGameDialog);
-  domElement("backToGameButton")?.addEventListener(
-    "click",
-    closeQuitGameDialog,
-  );
-  domElement("confirmQuitGameButton")?.addEventListener("click", (): void => {
+  domElement('exitGameButton')?.addEventListener('click', openQuitGameDialog);
+  domElement('backToGameButton')?.addEventListener('click', closeQuitGameDialog);
+  domElement('confirmQuitGameButton')?.addEventListener('click', (): void => {
     void exitGame();
   });
-  domElement("quitGameDialog")?.addEventListener(
-    "click",
-    handleQuitDialogBackdropClick,
-  );
+  domElement('quitGameDialog')?.addEventListener('click', handleQuitDialogBackdropClick);
 }
 
 /** Lazy-loads the game screen and binds its listeners on first use. */
 async function ensureGameScreenReady(): Promise<void> {
-  await loadScreen("game");
+  await loadScreen('game');
   if (gameInitialized) {
     return;
   }
@@ -150,16 +140,15 @@ function ensureWinnerCallbackRegistered(screensMod: ScreensModule): void {
  * @param settings - The validated game settings used to configure the new game.
  */
 async function initializeGame(
-  settings: ReturnType<SelectionModule["getSelectedGameSettings"]> & object,
+  settings: ReturnType<SelectionModule['getSelectedGameSettings']> & object
 ): Promise<void> {
-  const [boardMod, headerMod, themeMod, timersMod, screensMod] =
-    await Promise.all([
-      getBoardModule(),
-      getGameHeaderModule(),
-      getThemeModule(),
-      getTimersModule(),
-      getScreensModule(),
-    ]);
+  const [boardMod, headerMod, themeMod, timersMod, screensMod] = await Promise.all([
+    getBoardModule(),
+    getGameHeaderModule(),
+    getThemeModule(),
+    getTimersModule(),
+    getScreensModule(),
+  ]);
 
   ensureWinnerCallbackRegistered(screensMod);
   timersMod.clearEndScreenTimers();
@@ -168,19 +157,19 @@ async function initializeGame(
   themeMod.applyThemeColors(settings.themeId);
   boardMod.renderGameBoard(settings);
   headerMod.updateGameHeader();
-  screensMod.showScreen(domElement("gameScreen"), domElement("settingsScreen"));
+  screensMod.showScreen(domElement('gameScreen'), domElement('settingsScreen'));
 }
 
 /** Opens the quit confirmation dialog and moves focus into it. */
 function openQuitGameDialog(): void {
-  domElement("quitGameDialog")?.classList.remove("hide");
-  domElement("backToGameButton")?.focus();
+  domElement('quitGameDialog')?.classList.remove('hide');
+  domElement('backToGameButton')?.focus();
 }
 
 /** Closes the quit confirmation dialog and restores focus to the exit button. */
 function closeQuitGameDialog(): void {
-  domElement("quitGameDialog")?.classList.add("hide");
-  domElement("exitGameButton")?.focus();
+  domElement('quitGameDialog')?.classList.add('hide');
+  domElement('exitGameButton')?.focus();
 }
 
 /** Leaves the current game and returns to the settings screen. */
@@ -188,7 +177,7 @@ async function exitGame(): Promise<void> {
   clearEndScreenTimersIfLoaded();
   resetEndScreensIfLoaded();
   closeQuitGameDialog();
-  await showScreenLazy(domElement("settingsScreen"), domElement("gameScreen"));
+  await showScreenLazy(domElement('settingsScreen'), domElement('gameScreen'));
 }
 
 /** Resets the finished game and shows the settings screen again. */
@@ -197,41 +186,36 @@ async function backToStart(): Promise<void> {
   resetEndScreensIfLoaded();
   gameState.currentSettings = null;
   resetGameProgress();
-  await showScreenLazy(
-    domElement("settingsScreen"),
-    domElement("winnerScreen"),
-  );
+  await showScreenLazy(domElement('settingsScreen'), domElement('winnerScreen'));
 }
 
 /** Binds the settings screen listeners (radios + start button). */
 async function bindSettingsListeners(): Promise<void> {
   const { updateThemePreview } = await getSelectionModule();
-  document
-    .querySelectorAll<HTMLInputElement>('input[type="radio"]')
-    .forEach((input): void => {
-      input.addEventListener("change", (): void => {
-        void handleSettingsSelectionChange();
-      });
+  document.querySelectorAll<HTMLInputElement>('input[type="radio"]').forEach((input): void => {
+    input.addEventListener('change', (): void => {
+      void handleSettingsSelectionChange();
     });
-  const themeOptions = document.querySelector(".game-themes-options");
+  });
+  const themeOptions = document.querySelector('.game-themes-options');
   themeOptions
     ?.querySelectorAll<HTMLInputElement>('input[name="game-themes"]')
     .forEach((input): void => {
-      input.parentElement?.addEventListener("pointerenter", (): void => {
+      input.parentElement?.addEventListener('pointerenter', (): void => {
         updateThemePreview(input);
       });
     });
-  themeOptions?.addEventListener("pointerleave", (): void => {
+  themeOptions?.addEventListener('pointerleave', (): void => {
     updateThemePreview();
   });
-  domElement("startButton")?.addEventListener("click", (): void => {
+  domElement('startButton')?.addEventListener('click', (): void => {
     void startGame();
   });
 }
 
 /** Lazy-loads the settings screen and binds its listeners on first use. */
 async function ensureSettingsScreenReady(): Promise<void> {
-  await Promise.all([loadScreen("settings"), getSelectionModule()]);
+  await Promise.all([loadScreen('settings'), getSelectionModule()]);
   if (settingsInitialized) {
     return;
   }
@@ -245,7 +229,7 @@ async function showSettingsScreen(): Promise<void> {
   gameState.currentSettings = null;
   resetGameProgress();
   await ensureSettingsScreenReady();
-  await showScreenLazy(domElement("settingsScreen"), domElement("startScreen"));
+  await showScreenLazy(domElement('settingsScreen'), domElement('startScreen'));
 }
 
 /** Updates all settings-related UI elements after a radio selection changes. */
@@ -270,7 +254,7 @@ async function handleSettingsSelectionChange(): Promise<void> {
  * @param event - Mouse event dispatched by the dialog overlay.
  */
 function handleQuitDialogBackdropClick(event: MouseEvent): void {
-  if (event.target === domElement("quitGameDialog")) {
+  if (event.target === domElement('quitGameDialog')) {
     closeQuitGameDialog();
   }
 }
@@ -281,25 +265,25 @@ function handleQuitDialogBackdropClick(event: MouseEvent): void {
  * @param event - Keyboard event dispatched on the document.
  */
 function handleEscapeKey(event: KeyboardEvent): void {
-  const dialog = domElement("quitGameDialog");
-  if (event.key === "Escape" && dialog && !dialog.classList.contains("hide")) {
+  const dialog = domElement('quitGameDialog');
+  if (event.key === 'Escape' && dialog && !dialog.classList.contains('hide')) {
     closeQuitGameDialog();
   }
 }
 
 /** Binds the winner screen listeners after it has been loaded. */
 function bindWinnerListeners(): void {
-  domElement("backToStartButton")?.addEventListener("click", (): void => {
+  domElement('backToStartButton')?.addEventListener('click', (): void => {
     void backToStart();
   });
 }
 
 /** Registers the global listeners that must exist from app start. */
 function registerGlobalListeners(): void {
-  domElement("showSettingsButton")?.addEventListener("click", (): void => {
+  domElement('showSettingsButton')?.addEventListener('click', (): void => {
     void showSettingsScreen();
   });
-  document.addEventListener("keydown", handleEscapeKey);
+  document.addEventListener('keydown', handleEscapeKey);
 }
 
 /** Initializes the settings UI with its default form state. */

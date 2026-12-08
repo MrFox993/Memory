@@ -1,5 +1,5 @@
-@use "../abstracts/main" as abstracts;
-@use "../base/main" as base;
+@use '../abstracts/main' as abstracts;
+@use '../base/main' as base;
 
 body:has(.start-screen:not(.hide)) {
   background-color: abstracts.$surface-dark;
@@ -19,7 +19,7 @@ body:has(.start-screen:not(.hide)) {
   background-color: #303131;
   color: white;
   gap: 40px;
-  background-image: url("../assets/stadia_controller_bg.png");
+  background-image: url('../assets/stadia_controller_bg.png');
   background-position: left bottom;
   background-repeat: no-repeat;
   box-sizing: border-box;

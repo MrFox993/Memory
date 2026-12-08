@@ -3,10 +3,10 @@ import {
   FIRST_IMAGE_NUMBER,
   NEXT_CARD_ID_OFFSET,
   THEME_ASSET_MAP,
-} from "../constants/game-config";
-import type { CardData, GameSettings, ThemeAssetConfig } from "../types/game";
-import { getThemeImageSrc } from "../utils/assets";
-import { shuffleCards } from "../utils/shuffle";
+} from '../constants/game-config';
+import type { CardData, GameSettings, ThemeAssetConfig } from '../types/game';
+import { getThemeImageSrc } from '../utils/assets';
+import { shuffleCards } from '../utils/shuffle';
 
 /**
  * Creates all available image numbers for the provided theme.
@@ -15,10 +15,7 @@ import { shuffleCards } from "../utils/shuffle";
  * @returns Consecutive image numbers available for card fronts.
  */
 function createThemeImageNumbers(theme: ThemeAssetConfig): number[] {
-  return Array.from(
-    { length: theme.imageCount },
-    (_, index): number => index + FIRST_IMAGE_NUMBER,
-  );
+  return Array.from({ length: theme.imageCount }, (_, index): number => index + FIRST_IMAGE_NUMBER);
 }
 
 /**
@@ -28,13 +25,9 @@ function createThemeImageNumbers(theme: ThemeAssetConfig): number[] {
  * @param theme - Asset configuration of the selected theme.
  * @returns Image numbers with enough entries for the requested pairs.
  */
-function createRepeatedImageNumbers(
-  pairCount: number,
-  theme: ThemeAssetConfig,
-): number[] {
-  return Array.from(
-    { length: Math.ceil(pairCount / theme.imageCount) },
-    (): number[] => createThemeImageNumbers(theme),
+function createRepeatedImageNumbers(pairCount: number, theme: ThemeAssetConfig): number[] {
+  return Array.from({ length: Math.ceil(pairCount / theme.imageCount) }, (): number[] =>
+    createThemeImageNumbers(theme)
   ).flat();
 }
 
@@ -51,7 +44,7 @@ function createCardPair(
   imageNumber: number,
   pairId: number,
   theme: ThemeAssetConfig,
-  deckImageSrc: string,
+  deckImageSrc: string
 ): CardData[] {
   const frontImageSrc = getThemeImageSrc(theme, String(imageNumber));
   const imageAlt = `Memory card image ${imageNumber}`;
@@ -83,11 +76,11 @@ function createCardPair(
 export function createCards(settings: GameSettings): CardData[] {
   const pairCount = settings.boardSize / CARDS_PER_PAIR;
   const theme = THEME_ASSET_MAP[settings.themeId];
-  const deckImageSrc = getThemeImageSrc(theme, "deck");
+  const deckImageSrc = getThemeImageSrc(theme, 'deck');
   const imageNumbers = createRepeatedImageNumbers(pairCount, theme);
   const selectedNumbers = shuffleCards(imageNumbers).slice(0, pairCount);
   const cards = selectedNumbers.flatMap((imageNumber, pairId): CardData[] =>
-    createCardPair(imageNumber, pairId, theme, deckImageSrc),
+    createCardPair(imageNumber, pairId, theme, deckImageSrc)
   );
 
   return shuffleCards(cards);

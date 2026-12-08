@@ -1,18 +1,13 @@
-@use "sass:map";
+@use 'sass:map';
 
-@use "variables" as variables;
+@use 'variables' as variables;
 
 @mixin screenContentConstraint {
   max-width: variables.$max-content-width;
   margin-inline: auto;
 }
 
-@mixin flexContent(
-  $display: flex,
-  $justify: center,
-  $align: center,
-  $direction: row
-) {
+@mixin flexContent($display: flex, $justify: center, $align: center, $direction: row) {
   display: $display;
   justify-content: $justify;
   align-items: $align;
