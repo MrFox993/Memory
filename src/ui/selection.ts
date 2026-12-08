@@ -113,20 +113,24 @@ export function updateThemePreview(previewTheme: HTMLInputElement | null = null)
 }
 
 /**
+ * Finds the checked input for a given radio group name.
+ *
+ * @param groupName - Radio group name to query.
+ * @returns Checked input or null when nothing is selected.
+ */
+function getCheckedInput(groupName: string): HTMLInputElement | null {
+  return document.querySelector<HTMLInputElement>(`input[name="${groupName}"]:checked`);
+}
+
+/**
  * Reads the currently selected game settings from the form controls.
  *
  * @returns Selected settings or null if a required selection is missing.
  */
 export function getSelectedGameSettings(): GameSettings | null {
-  const selectedTheme = document.querySelector<HTMLInputElement>(
-    'input[name="game-themes"]:checked'
-  );
-  const selectedPlayer = document.querySelector<HTMLInputElement>(
-    'input[name="player-selection"]:checked'
-  );
-  const selectedBoardSize = document.querySelector<HTMLInputElement>(
-    'input[name="board-size-selection"]:checked'
-  );
+  const selectedTheme = getCheckedInput('game-themes');
+  const selectedPlayer = getCheckedInput('player-selection');
+  const selectedBoardSize = getCheckedInput('board-size-selection');
 
   if (!selectedTheme || !selectedPlayer || !selectedBoardSize) {
     return null;
