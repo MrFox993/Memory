@@ -9,7 +9,6 @@ export const CARDS_PER_PAIR = 2;
 export const DISPLAY_NUMBER_OFFSET = 1;
 export const FIRST_IMAGE_NUMBER = 1;
 export const NEXT_CARD_ID_OFFSET = 1;
-export const SHUFFLE_RANDOM_OFFSET = 0.5;
 
 /* Timing constants (milliseconds) ------------------------------- */
 /* Durations that control the end-of-game screen transitions and    */
