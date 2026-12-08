@@ -30,7 +30,7 @@ let settingsInitialized = false;
 let gameInitialized = false;
 let winnerCallbackRegistered = false;
 
-/** 
+/**
  * Loads the settings-screen UI module on demand.
  *
  * @returns The lazily loaded {@link SelectionModule}.
