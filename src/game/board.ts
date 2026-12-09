@@ -1,6 +1,6 @@
 import { DISPLAY_NUMBER_OFFSET } from '../constants/game-config';
 import { domElement } from '../dom/dom-elements';
-import type { CardData, GameSettings, MemoryCardElements } from '../types/game';
+import type { CardData, GameSettings, MemoryCardElements, PreparedCardFragment } from '../types/types';
 import { createCards } from './card-factory';
 import { handleCardClick } from './game-logic';
 
@@ -45,10 +45,7 @@ function getMemoryCardElements(fragment: DocumentFragment): MemoryCardElements |
  */
 function configureMemoryCard(elements: MemoryCardElements, cardData: CardData): void {
   elements.card.dataset.pairId = String(cardData.pairId);
-  elements.card.setAttribute(
-    'aria-label',
-    `Hidden memory card ${cardData.id + DISPLAY_NUMBER_OFFSET}`
-  );
+  elements.card.setAttribute('aria-label', `Hidden memory card ${cardData.id + DISPLAY_NUMBER_OFFSET}`);
   elements.backImage.src = cardData.deckImageSrc;
   elements.frontImage.src = cardData.frontImageSrc;
   elements.frontImage.alt = cardData.imageAlt;
@@ -60,11 +57,7 @@ function configureMemoryCard(elements: MemoryCardElements, cardData: CardData): 
  * @param cardData - Card data used to verify board and template availability.
  * @returns Board element, cloned fragment and card elements or null.
  */
-function prepareCardFragment(): {
-  board: HTMLElement;
-  fragment: DocumentFragment;
-  elements: MemoryCardElements;
-} | null {
+function prepareCardFragment(): PreparedCardFragment | null {
   const board = domElement('gameBoard');
   const template = domElement('cardTemplate');
   if (!board || !template) {

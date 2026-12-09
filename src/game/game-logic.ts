@@ -39,7 +39,7 @@ function finishGame(): void {
       'winnerScreen',
       window.setTimeout((): void => {
         void showWinnerScreen();
-      }, WINNER_SCREEN_DELAY_MS)
+      }, WINNER_SCREEN_DELAY_MS),
     );
   }, GAME_OVER_EXIT_DELAY_MS);
 
@@ -52,10 +52,7 @@ function finishGame(): void {
  * @returns True when the current game has no unmatched pairs left.
  */
 function isGameComplete(): boolean {
-  return Boolean(
-    gameState.currentSettings &&
-    gameState.matchedPairs === gameState.currentSettings.boardSize / CARDS_PER_PAIR
-  );
+  return Boolean(gameState.currentSettings && gameState.matchedPairs === gameState.currentSettings.boardSize / CARDS_PER_PAIR);
 }
 
 /** Marks the currently flipped cards as permanently matched. */
@@ -90,11 +87,7 @@ function finishMatch(): void {
  * @returns True when the board is locked or the card is already unavailable.
  */
 function isCardUnavailable(card: HTMLButtonElement): boolean {
-  return (
-    gameState.isBoardLocked ||
-    card.classList.contains('memory-card--flipped') ||
-    card.classList.contains('memory-card--matched')
-  );
+  return gameState.isBoardLocked || card.classList.contains('memory-card--flipped') || card.classList.contains('memory-card--matched');
 }
 
 /** Locks the board and schedules non-matching cards to flip back. */

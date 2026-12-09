@@ -106,10 +106,7 @@ function resetEndScreensIfLoaded(): void {
  * @param screenToShow - Screen element that should become visible.
  * @param screenToHide - Screen element that should become hidden.
  */
-async function showScreenLazy(
-  screenToShow: HTMLElement | null,
-  screenToHide: HTMLElement | null
-): Promise<void> {
+async function showScreenLazy(screenToShow: HTMLElement | null, screenToHide: HTMLElement | null): Promise<void> {
   const { showScreen } = await getScreensModule();
   showScreen(screenToShow, screenToHide);
 }
@@ -164,16 +161,8 @@ function ensureWinnerCallbackRegistered(screensMod: ScreensModule): void {
  *
  * @returns A tuple of the five modules needed by {@link initializeGame}.
  */
-async function loadGameModules(): Promise<
-  [BoardModule, GameHeaderModule, ThemeModule, TimersModule, ScreensModule]
-> {
-  return Promise.all([
-    getBoardModule(),
-    getGameHeaderModule(),
-    getThemeModule(),
-    getTimersModule(),
-    getScreensModule(),
-  ]);
+async function loadGameModules(): Promise<[BoardModule, GameHeaderModule, ThemeModule, TimersModule, ScreensModule]> {
+  return Promise.all([getBoardModule(), getGameHeaderModule(), getThemeModule(), getTimersModule(), getScreensModule()]);
 }
 
 /** Clears timers and end-screen state before starting a new game session. */
@@ -188,10 +177,7 @@ function resetGameSession(timersMod: TimersModule, screensMod: ScreensModule): v
  * @param settings - Validated game settings for the new session.
  * @param mods     - Pre-loaded game modules from {@link loadGameModules}.
  */
-function applyGameSession(
-  settings: ReturnType<SelectionModule['getSelectedGameSettings']> & object,
-  mods: GameModules
-): void {
+function applyGameSession(settings: ReturnType<SelectionModule['getSelectedGameSettings']> & object, mods: GameModules): void {
   const [boardMod, headerMod, themeMod, timersMod, screensMod] = mods;
   resetGameSession(timersMod, screensMod);
   resetGameState(settings);
@@ -206,9 +192,7 @@ function applyGameSession(
  *
  * @param settings - The validated game settings used to configure the new game.
  */
-async function initializeGame(
-  settings: ReturnType<SelectionModule['getSelectedGameSettings']> & object
-): Promise<void> {
+async function initializeGame(settings: ReturnType<SelectionModule['getSelectedGameSettings']> & object): Promise<void> {
   const mods = await loadGameModules();
   ensureWinnerCallbackRegistered(mods[4]);
   applyGameSession(settings, mods);
@@ -252,13 +236,11 @@ async function bindSettingsListeners(): Promise<void> {
     });
   });
   const themeOptions = document.querySelector('.game-themes-options');
-  themeOptions
-    ?.querySelectorAll<HTMLInputElement>('input[name="game-themes"]')
-    .forEach((input): void => {
-      input.parentElement?.addEventListener('pointerenter', (): void => {
-        updateThemePreview(input);
-      });
+  themeOptions?.querySelectorAll<HTMLInputElement>('input[name="game-themes"]').forEach((input): void => {
+    input.parentElement?.addEventListener('pointerenter', (): void => {
+      updateThemePreview(input);
     });
+  });
   themeOptions?.addEventListener('pointerleave', (): void => {
     updateThemePreview();
   });

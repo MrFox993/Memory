@@ -18,9 +18,7 @@ export function getPublicAssetSrc(path: string): string {
  * @returns Theme image URL for the current deployment base.
  */
 export function getThemeImageSrc(theme: ThemeAssetConfig, imageName: string): string {
-  return getPublicAssetSrc(
-    `assets/${theme.directory}/${theme.filePrefix}_${imageName}.${theme.fileExtension}`
-  );
+  return getPublicAssetSrc(`assets/${theme.directory}/${theme.filePrefix}_${imageName}.${theme.fileExtension}`);
 }
 
 /**

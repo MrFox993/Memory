@@ -1,11 +1,6 @@
-import {
-  BOARD_SIZE_MAP,
-  PLAYER_MAP,
-  SELECTION_GROUPS,
-  THEME_PREVIEW_MAP,
-} from '../constants/game-config';
+import { BOARD_SIZE_MAP, PLAYER_MAP, SELECTION_GROUPS, THEME_PREVIEW_MAP } from '../constants/game-config';
 import { domElement } from '../dom/dom-elements';
-import type { GameSettings, SelectionGroup } from '../types/game';
+import type { GameSettings, SelectionGroup } from '../types/types';
 
 /**
  * Finds the selected radio input for a given group name.
@@ -70,15 +65,13 @@ export function updateSelectionOverview(): void {
  * @param selectedClass - CSS class applied to the parent of the checked input.
  */
 function updateOptionSelection(groupName: string, selectedClass: string): void {
-  document
-    .querySelectorAll<HTMLInputElement>(`input[name="${groupName}"]`)
-    .forEach((input): void => {
-      const parent = input.parentElement;
-      if (!parent) {
-        return;
-      }
-      parent.classList.toggle(selectedClass, input.checked);
-    });
+  document.querySelectorAll<HTMLInputElement>(`input[name="${groupName}"]`).forEach((input): void => {
+    const parent = input.parentElement;
+    if (!parent) {
+      return;
+    }
+    parent.classList.toggle(selectedClass, input.checked);
+  });
 }
 
 /** Updates the selected visual state of all theme radio options. */
@@ -103,17 +96,14 @@ export function updateBoardSizeOptionSelection(): void {
  *   or null to fall back to the currently checked theme input.
  */
 export function updateThemePreview(previewTheme: HTMLInputElement | null = null): void {
-  const theme =
-    previewTheme ?? document.querySelector<HTMLInputElement>('input[name="game-themes"]:checked');
+  const theme = previewTheme ?? document.querySelector<HTMLInputElement>('input[name="game-themes"]:checked');
 
   const previewImg = domElement('themePreview') as HTMLImageElement | null;
   if (!previewImg) {
     return;
   }
   previewImg.src = theme ? THEME_PREVIEW_MAP[theme.id] : THEME_PREVIEW_MAP.codeVibesTheme;
-  previewImg.alt = theme
-    ? `${theme.nextElementSibling?.textContent?.trim() ?? 'Theme'} preview image`
-    : 'theme preview image';
+  previewImg.alt = theme ? `${theme.nextElementSibling?.textContent?.trim() ?? 'Theme'} preview image` : 'theme preview image';
 }
 
 /**

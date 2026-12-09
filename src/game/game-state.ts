@@ -1,4 +1,4 @@
-import type { GameSettings, Player } from '../types/game';
+import type { GameSettings, Player } from '../types/types';
 
 /** Mutable runtime state of the current memory game. */
 export type GameState = {

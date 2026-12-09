@@ -48,3 +48,10 @@ export type MemoryCardElements = {
   backImage: HTMLImageElement;
   frontImage: HTMLImageElement;
 };
+
+/** DOM elements to place memory cards */
+export type PreparedCardFragment = {
+  board: HTMLElement;
+  fragment: DocumentFragment;
+  elements: MemoryCardElements;
+};
