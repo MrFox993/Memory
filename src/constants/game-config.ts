@@ -1,4 +1,4 @@
-import type { Player, SelectionGroup, ThemeAssetConfig, ThemeColorConfig } from '../types/game';
+import type { Player, SelectionGroup, ThemeAssetConfig, ThemeColorConfig } from '../types/types';
 
 /* Numeric game constants ---------------------------------------- */
 /* Low-level helper values used by card generation, scoring and     */

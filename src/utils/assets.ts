@@ -1,4 +1,4 @@
-import type { Player, ThemeAssetConfig } from '../types/game';
+import type { Player, ThemeAssetConfig } from '../types/types';
 
 /**
  * Builds an asset URL relative to the configured Vite base path.
