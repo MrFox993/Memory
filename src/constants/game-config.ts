@@ -30,10 +30,10 @@ export const SELECTION_GROUPS: readonly SelectionGroup[] = [
 
 /** Preview image paths keyed by theme input id. */
 export const THEME_PREVIEW_MAP: Record<string, string> = {
-  codeVibesTheme: 'assets/code_vibes_theme_preview.png',
-  gamingTheme: 'assets/gaming_theme_preview.png',
-  DAProjectTheme: 'assets/da_projects_theme_preview.png',
-  foodsTheme: 'assets/foods_theme_preview.png',
+  codeVibesTheme: 'assets/code_vibes_theme_preview.svg',
+  gamingTheme: 'assets/gaming_theme_preview.svg',
+  DAProjectTheme: 'assets/da_projects_theme_preview.svg',
+  foodsTheme: 'assets/foods_theme_preview.svg',
 };
 
 /** Card asset configuration keyed by theme input id. */
