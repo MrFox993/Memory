@@ -1,4 +1,4 @@
-import type { GameSettings, Player } from '../types/game';
+import type { GameSettings, Player } from '../types/types';
 
 /** Mutable runtime state of the current memory game. */
 export type GameState = {
@@ -10,6 +10,7 @@ export type GameState = {
   matchedPairs: number;
 };
 
+/** The single shared instance of the mutable game state. */
 export const gameState: GameState = {
   activePlayer: 'blue',
   scores: { blue: 0, orange: 0 },

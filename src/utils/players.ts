@@ -1,4 +1,4 @@
-import type { Player } from '../types/game';
+import type { Player } from '../types/types';
 
 /**
  * Converts a player id into a human-readable label.

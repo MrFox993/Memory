@@ -50,34 +50,19 @@ body:has(.settings-screen:not(.hide)) {
     }
 
     [class$='-selection'] {
-      @include abstracts.flexContent(
-        $display: flex,
-        $justify: center,
-        $align: flex-start,
-        $direction: column
-      );
+      @include abstracts.flexContent($display: flex, $justify: center, $align: flex-start, $direction: column);
       gap: 16px;
       padding-bottom: 40px;
     }
 
     [class$='-headline'] {
-      @include abstracts.flexContent(
-        $display: flex,
-        $justify: center,
-        $align: center,
-        $direction: row
-      );
+      @include abstracts.flexContent($display: flex, $justify: center, $align: center, $direction: row);
       gap: 8px;
       padding-bottom: 16px;
     }
 
     [class$='-options'] {
-      @include abstracts.flexContent(
-        $display: flex,
-        $justify: center,
-        $align: flex-start,
-        $direction: column
-      );
+      @include abstracts.flexContent($display: flex, $justify: center, $align: flex-start, $direction: column);
       gap: 10px;
       padding-left: 36px;
 
@@ -196,12 +181,7 @@ body:has(.settings-screen:not(.hide)) {
   }
 
   .right-split {
-    @include abstracts.flexContent(
-      $display: flex,
-      $justify: center,
-      $align: center,
-      $direction: column
-    );
+    @include abstracts.flexContent($display: flex, $justify: center, $align: center, $direction: column);
     width: 55%;
     min-height: 100%;
     gap: 32px;

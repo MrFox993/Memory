@@ -1,5 +1,5 @@
 import { THEME_COLOR_MAP } from '../constants/game-config';
-import type { ThemeColorConfig } from '../types/game';
+import type { ThemeColorConfig } from '../types/types';
 import { domElement } from '../dom/dom-elements';
 
 /**
@@ -33,14 +33,8 @@ function applyThemeColorVariables(themeColors: ThemeColorConfig): void {
   setGameThemeVariable('--game-theme-accent-text-color', themeColors.accentTextColor);
   setGameThemeVariable('--game-theme-accent-fill-color', themeColors.accentFillColor);
   setGameThemeVariable('--game-theme-accent-hovered-color', themeColors.accentHoveredColor);
-  setGameThemeVariable(
-    '--game-theme-accent-hovered-text-color',
-    themeColors.accentHoveredTextColor
-  );
-  setGameThemeVariable(
-    '--game-theme-accent-hovered-fill-color',
-    themeColors.accentHoveredFillColor
-  );
+  setGameThemeVariable('--game-theme-accent-hovered-text-color', themeColors.accentHoveredTextColor);
+  setGameThemeVariable('--game-theme-accent-hovered-fill-color', themeColors.accentHoveredFillColor);
   setGameThemeVariable('--game-theme-card-background-color', themeColors.cardBackgroundColor);
 }
 

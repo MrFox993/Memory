@@ -1,6 +1,6 @@
 import { domElement } from '../dom/dom-elements';
 import { gameState } from '../game/game-state';
-import type { Player } from '../types/game';
+import type { Player } from '../types/types';
 import { getPlayerPawnSrc, getPublicAssetSrc } from '../utils/assets';
 import { getPlayerLabel } from '../utils/players';
 import { loadScreen } from './screen-loader';
@@ -26,10 +26,7 @@ export function registerWinnerInitCallback(callback: () => void): void {
  * @param screenToShow - Screen element that should become visible.
  * @param screenToHide - Screen element that should become hidden.
  */
-export function showScreen(
-  screenToShow: HTMLElement | null,
-  screenToHide: HTMLElement | null
-): void {
+export function showScreen(screenToShow: HTMLElement | null, screenToHide: HTMLElement | null): void {
   screenToHide?.classList.add('hide');
   screenToShow?.classList.remove('hide');
 }

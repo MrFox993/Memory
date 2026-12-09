@@ -201,12 +201,7 @@ body:has(.end-screen:not(.hide)) {
   }
 
   &__face {
-    @include abstracts.flexContent(
-      $display: flex,
-      $justify: center,
-      $align: center,
-      $direction: row
-    );
+    @include abstracts.flexContent($display: flex, $justify: center, $align: center, $direction: row);
     position: absolute;
     inset: 0;
     border-radius: 14px;
@@ -338,12 +333,7 @@ body:has(.end-screen:not(.hide)) {
 }
 
 .end-screen {
-  @include abstracts.flexContent(
-    $display: flex,
-    $justify: center,
-    $align: center,
-    $direction: column
-  );
+  @include abstracts.flexContent($display: flex, $justify: center, $align: center, $direction: column);
   @include abstracts.screenContentConstraint;
   min-height: 100vh;
   width: 100%;
@@ -364,12 +354,7 @@ body:has(.end-screen:not(.hide)) {
   }
 
   &__panel {
-    @include abstracts.flexContent(
-      $display: flex,
-      $justify: center,
-      $align: center,
-      $direction: column
-    );
+    @include abstracts.flexContent($display: flex, $justify: center, $align: center, $direction: column);
     gap: 32px;
     width: min(100%, 720px);
     padding: 54px 36px;
@@ -447,12 +432,7 @@ body:has(.end-screen:not(.hide)) {
   flex-wrap: wrap;
 
   &__player {
-    @include abstracts.flexContent(
-      $display: flex,
-      $justify: center,
-      $align: center,
-      $direction: row
-    );
+    @include abstracts.flexContent($display: flex, $justify: center, $align: center, $direction: row);
     gap: 18px;
     min-width: 180px;
     padding: 18px 28px;

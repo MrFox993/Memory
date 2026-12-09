@@ -25,7 +25,6 @@ let gameHeaderModule: GameHeaderModule | null = null;
 let themeModule: ThemeModule | null = null;
 let timersModule: TimersModule | null = null;
 
-/* One-time initialization flags for lazy-loaded screens. */
 let settingsInitialized = false;
 let gameInitialized = false;
 let winnerCallbackRegistered = false;
@@ -106,10 +105,7 @@ function resetEndScreensIfLoaded(): void {
  * @param screenToShow - Screen element that should become visible.
  * @param screenToHide - Screen element that should become hidden.
  */
-async function showScreenLazy(
-  screenToShow: HTMLElement | null,
-  screenToHide: HTMLElement | null
-): Promise<void> {
+async function showScreenLazy(screenToShow: HTMLElement | null, screenToHide: HTMLElement | null): Promise<void> {
   const { showScreen } = await getScreensModule();
   showScreen(screenToShow, screenToHide);
 }
@@ -164,19 +160,16 @@ function ensureWinnerCallbackRegistered(screensMod: ScreensModule): void {
  *
  * @returns A tuple of the five modules needed by {@link initializeGame}.
  */
-async function loadGameModules(): Promise<
-  [BoardModule, GameHeaderModule, ThemeModule, TimersModule, ScreensModule]
-> {
-  return Promise.all([
-    getBoardModule(),
-    getGameHeaderModule(),
-    getThemeModule(),
-    getTimersModule(),
-    getScreensModule(),
-  ]);
+async function loadGameModules(): Promise<[BoardModule, GameHeaderModule, ThemeModule, TimersModule, ScreensModule]> {
+  return Promise.all([getBoardModule(), getGameHeaderModule(), getThemeModule(), getTimersModule(), getScreensModule()]);
 }
 
-/** Clears timers and end-screen state before starting a new game session. */
+/**
+ * Clears timers and end-screen state before starting a new game session.
+ *
+ * @param timersMod - Module used to clear any active end-screen timers.
+ * @param screensMod - Module used to reset the end-screen visibility state.
+ */
 function resetGameSession(timersMod: TimersModule, screensMod: ScreensModule): void {
   timersMod.clearEndScreenTimers();
   screensMod.resetEndScreens();
@@ -188,10 +181,7 @@ function resetGameSession(timersMod: TimersModule, screensMod: ScreensModule): v
  * @param settings - Validated game settings for the new session.
  * @param mods     - Pre-loaded game modules from {@link loadGameModules}.
  */
-function applyGameSession(
-  settings: ReturnType<SelectionModule['getSelectedGameSettings']> & object,
-  mods: GameModules
-): void {
+function applyGameSession(settings: ReturnType<SelectionModule['getSelectedGameSettings']> & object, mods: GameModules): void {
   const [boardMod, headerMod, themeMod, timersMod, screensMod] = mods;
   resetGameSession(timersMod, screensMod);
   resetGameState(settings);
@@ -206,9 +196,7 @@ function applyGameSession(
  *
  * @param settings - The validated game settings used to configure the new game.
  */
-async function initializeGame(
-  settings: ReturnType<SelectionModule['getSelectedGameSettings']> & object
-): Promise<void> {
+async function initializeGame(settings: ReturnType<SelectionModule['getSelectedGameSettings']> & object): Promise<void> {
   const mods = await loadGameModules();
   ensureWinnerCallbackRegistered(mods[4]);
   applyGameSession(settings, mods);
@@ -243,28 +231,47 @@ async function backToStart(): Promise<void> {
   await showScreenLazy(domElement('settingsScreen'), domElement('winnerScreen'));
 }
 
-/** Binds the settings screen listeners (radios + start button). */
-async function bindSettingsListeners(): Promise<void> {
-  const { updateThemePreview } = await getSelectionModule();
+/**
+ * Binds change listeners to all radio inputs on the settings screen.
+ */
+function bindRadioListeners(): void {
   document.querySelectorAll<HTMLInputElement>('input[type="radio"]').forEach((input): void => {
     input.addEventListener('change', (): void => {
       void handleSettingsSelectionChange();
     });
   });
+}
+
+/**
+ * Binds pointerenter/pointerleave listeners to the theme-options container.
+ *
+ * @param updateThemePreview - Callback used to update the theme preview on hover.
+ */
+function bindThemeHoverListeners(updateThemePreview: SelectionModule['updateThemePreview']): void {
   const themeOptions = document.querySelector('.game-themes-options');
-  themeOptions
-    ?.querySelectorAll<HTMLInputElement>('input[name="game-themes"]')
-    .forEach((input): void => {
-      input.parentElement?.addEventListener('pointerenter', (): void => {
-        updateThemePreview(input);
-      });
+  themeOptions?.querySelectorAll<HTMLInputElement>('input[name="game-themes"]').forEach((input): void => {
+    input.parentElement?.addEventListener('pointerenter', (): void => {
+      updateThemePreview(input);
     });
+  });
   themeOptions?.addEventListener('pointerleave', (): void => {
     updateThemePreview();
   });
+}
+
+/** Binds the click listener to the start button. */
+function bindStartButtonListener(): void {
   domElement('startButton')?.addEventListener('click', (): void => {
     void startGame();
   });
+}
+
+/** Binds the settings screen listeners (radios, theme hover, and start button). */
+async function bindSettingsListeners(): Promise<void> {
+  const { updateThemePreview } = await getSelectionModule();
+  bindRadioListeners();
+  bindThemeHoverListeners(updateThemePreview);
+  bindStartButtonListener();
 }
 
 /** Lazy-loads the settings screen and binds its listeners on first use. */

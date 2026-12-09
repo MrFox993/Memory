@@ -17,10 +17,7 @@ function updateScoreDisplay(): void {
 
 /** Updates the accessible label for the current player display. */
 function updateActivePlayerDisplay(): void {
-  domElement('activePlayerDisplay')?.setAttribute(
-    'aria-label',
-    `Current player: ${gameState.activePlayer}`
-  );
+  domElement('activePlayerDisplay')?.setAttribute('aria-label', `Current player: ${gameState.activePlayer}`);
 }
 
 /** Updates the pawn image that represents the active player. */
@@ -36,14 +33,8 @@ function updateActivePlayerPawn(): void {
 
 /** Applies the active-player visual state to the score cards. */
 function updateActiveScoreCards(): void {
-  domElement('blueScoreCard')?.classList.toggle(
-    'game-score__player--active',
-    gameState.activePlayer === 'blue'
-  );
-  domElement('orangeScoreCard')?.classList.toggle(
-    'game-score__player--active',
-    gameState.activePlayer === 'orange'
-  );
+  domElement('blueScoreCard')?.classList.toggle('game-score__player--active', gameState.activePlayer === 'blue');
+  domElement('orangeScoreCard')?.classList.toggle('game-score__player--active', gameState.activePlayer === 'orange');
 }
 
 /** Refreshes all game header values for the current state. */
