@@ -230,9 +230,9 @@ body:has(.end-screen:not(.hide)) {
   }
 
   &__image--front {
-      object-fit: contain;
-      padding: 8px;
-    }
+    object-fit: contain;
+    padding: 8px;
+  }
 
   &--flipped &__inner,
   &--matched &__inner {
@@ -623,7 +623,7 @@ body:has(.end-screen:not(.hide)) {
       border-width: 3px;
       border-radius: 10p;
     }
-    
+
     &__image {
       border-radius: 10px;
     }
