@@ -229,6 +229,11 @@ body:has(.end-screen:not(.hide)) {
     border-radius: 14px;
   }
 
+  &__image--front {
+      object-fit: contain;
+      padding: 8px;
+    }
+
   &--flipped &__inner,
   &--matched &__inner {
     transform: rotateY(180deg);
