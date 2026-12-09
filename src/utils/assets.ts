@@ -18,7 +18,9 @@ export function getPublicAssetSrc(path: string): string {
  * @returns Theme image URL for the current deployment base.
  */
 export function getThemeImageSrc(theme: ThemeAssetConfig, imageName: string): string {
-  return getPublicAssetSrc(`assets/${theme.directory}/${theme.filePrefix}_${imageName}.png`);
+  return getPublicAssetSrc(
+    `assets/${theme.directory}/${theme.filePrefix}_${imageName}.${theme.fileExtension}`
+  );
 }
 
 /**
@@ -27,6 +29,6 @@ export function getThemeImageSrc(theme: ThemeAssetConfig, imageName: string): st
  * @param player - Player whose pawn icon should be loaded.
  * @returns Pawn icon URL for the current deployment base.
  */
-export function getPlayerPawnSrc(player: Player): string {
-  return getPublicAssetSrc(`icons/${player}_player_pawn.png`);
+export function getPlayerPawnSrc(player: Player, extension: 'svg' | 'png' = 'png'): string {
+  return getPublicAssetSrc(`icons/${player}_player_pawn.${extension}`);
 }

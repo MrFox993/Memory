@@ -22,6 +22,7 @@ export type ThemeAssetConfig = {
   directory: string;
   filePrefix: string;
   imageCount: number;
+  fileExtension: 'svg' | 'png' | 'webp';
 };
 
 /** CSS custom property values for one game theme. */

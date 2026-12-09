@@ -42,21 +42,25 @@ export const THEME_ASSET_MAP: Record<string, ThemeAssetConfig> = {
     directory: 'code_vibes_theme',
     filePrefix: 'code_vibes_theme',
     imageCount: 18,
+    fileExtension: 'svg',
   },
   gamingTheme: {
     directory: 'games_theme',
     filePrefix: 'games_theme',
     imageCount: 18,
+    fileExtension: 'svg',
   },
   DAProjectTheme: {
     directory: 'da_projects_theme',
     filePrefix: 'da_projects_theme',
     imageCount: 18,
+    fileExtension: 'svg',
   },
   foodsTheme: {
     directory: 'foods_theme',
     filePrefix: 'foods_theme',
     imageCount: 18,
+    fileExtension: 'svg',
   },
 };
 
