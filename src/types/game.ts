@@ -33,6 +33,7 @@ export type ThemeColorConfig = {
   accentHoveredColor: string;
   accentHoveredTextColor: string;
   accentHoveredFillColor: string;
+  cardBackgroundColor: string;
 };
 
 /** Radio button group paired with its selection overview output. */

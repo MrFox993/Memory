@@ -73,6 +73,7 @@ export const THEME_COLOR_MAP: Record<string, ThemeColorConfig> = {
     accentHoveredColor: '#3ABCA4',
     accentHoveredTextColor: '#ffffff',
     accentHoveredFillColor: '#66CFBCB2',
+    cardBackgroundColor: '#e8f2f1',
   },
   gamingTheme: {
     accentColor: '#ED1B76',
@@ -81,6 +82,7 @@ export const THEME_COLOR_MAP: Record<string, ThemeColorConfig> = {
     accentHoveredColor: '#E71C4F',
     accentHoveredTextColor: '#ED1B76',
     accentHoveredFillColor: '#ffffff',
+    cardBackgroundColor: '#f6f2f3',
   },
   DAProjectTheme: {
     accentColor: '#BFE5F2',
@@ -89,6 +91,7 @@ export const THEME_COLOR_MAP: Record<string, ThemeColorConfig> = {
     accentHoveredColor: '#1E7594',
     accentHoveredTextColor: '#ffffff',
     accentHoveredFillColor: '#1E7594',
+    cardBackgroundColor: '#eaf2f4',
   },
   foodsTheme: {
     accentColor: '#F3832D',
@@ -97,6 +100,7 @@ export const THEME_COLOR_MAP: Record<string, ThemeColorConfig> = {
     accentHoveredColor: '#F3832D',
     accentHoveredTextColor: '#ffffff',
     accentHoveredFillColor: '#F3832D',
+    cardBackgroundColor: '#f4ebe4',
   },
 };
 

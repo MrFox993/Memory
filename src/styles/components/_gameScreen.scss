@@ -212,7 +212,7 @@ body:has(.end-screen:not(.hide)) {
     border-radius: 14px;
     backface-visibility: hidden;
     box-shadow: 0 10px 20px rgba(0, 0, 0, 0.24);
-    background: #f5f5f5;
+    background: var(--game-theme-card-background-color, #f5f5f5);
     box-sizing: border-box;
   }
 
