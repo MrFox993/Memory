@@ -31,7 +31,6 @@ module.exports = [
       'no-console': 'warn',
       'no-var': 'error',
       'prefer-const': 'error',
-      semi: ['error', 'always'],
       '@typescript-eslint/consistent-type-definitions': ['error', 'type'],
       '@typescript-eslint/consistent-type-imports': ['error', { prefer: 'type-imports' }],
       '@typescript-eslint/explicit-function-return-type': [
