@@ -41,6 +41,7 @@ function applyThemeColorVariables(themeColors: ThemeColorConfig): void {
     '--game-theme-accent-hovered-fill-color',
     themeColors.accentHoveredFillColor
   );
+  setGameThemeVariable('--game-theme-card-background-color', themeColors.cardBackgroundColor);
 }
 
 /**

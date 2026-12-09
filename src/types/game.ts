@@ -22,6 +22,7 @@ export type ThemeAssetConfig = {
   directory: string;
   filePrefix: string;
   imageCount: number;
+  fileExtension: 'svg' | 'png' | 'webp';
 };
 
 /** CSS custom property values for one game theme. */
@@ -32,6 +33,7 @@ export type ThemeColorConfig = {
   accentHoveredColor: string;
   accentHoveredTextColor: string;
   accentHoveredFillColor: string;
+  cardBackgroundColor: string;
 };
 
 /** Radio button group paired with its selection overview output. */

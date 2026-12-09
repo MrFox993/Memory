@@ -30,10 +30,10 @@ export const SELECTION_GROUPS: readonly SelectionGroup[] = [
 
 /** Preview image paths keyed by theme input id. */
 export const THEME_PREVIEW_MAP: Record<string, string> = {
-  codeVibesTheme: 'assets/code_vibes_theme_preview.png',
-  gamingTheme: 'assets/gaming_theme_preview.png',
-  DAProjectTheme: 'assets/da_projects_theme_preview.png',
-  foodsTheme: 'assets/foods_theme_preview.png',
+  codeVibesTheme: 'assets/code_vibes_theme_preview.svg',
+  gamingTheme: 'assets/gaming_theme_preview.svg',
+  DAProjectTheme: 'assets/da_projects_theme_preview.svg',
+  foodsTheme: 'assets/foods_theme_preview.svg',
 };
 
 /** Card asset configuration keyed by theme input id. */
@@ -42,21 +42,25 @@ export const THEME_ASSET_MAP: Record<string, ThemeAssetConfig> = {
     directory: 'code_vibes_theme',
     filePrefix: 'code_vibes_theme',
     imageCount: 18,
+    fileExtension: 'svg',
   },
   gamingTheme: {
     directory: 'games_theme',
     filePrefix: 'games_theme',
     imageCount: 18,
+    fileExtension: 'svg',
   },
   DAProjectTheme: {
     directory: 'da_projects_theme',
     filePrefix: 'da_projects_theme',
     imageCount: 18,
+    fileExtension: 'svg',
   },
   foodsTheme: {
     directory: 'foods_theme',
     filePrefix: 'foods_theme',
     imageCount: 18,
+    fileExtension: 'svg',
   },
 };
 
@@ -69,6 +73,7 @@ export const THEME_COLOR_MAP: Record<string, ThemeColorConfig> = {
     accentHoveredColor: '#3ABCA4',
     accentHoveredTextColor: '#ffffff',
     accentHoveredFillColor: '#66CFBCB2',
+    cardBackgroundColor: '#e8f2f1',
   },
   gamingTheme: {
     accentColor: '#ED1B76',
@@ -77,6 +82,7 @@ export const THEME_COLOR_MAP: Record<string, ThemeColorConfig> = {
     accentHoveredColor: '#E71C4F',
     accentHoveredTextColor: '#ED1B76',
     accentHoveredFillColor: '#ffffff',
+    cardBackgroundColor: '#f6f2f3',
   },
   DAProjectTheme: {
     accentColor: '#BFE5F2',
@@ -85,6 +91,7 @@ export const THEME_COLOR_MAP: Record<string, ThemeColorConfig> = {
     accentHoveredColor: '#1E7594',
     accentHoveredTextColor: '#ffffff',
     accentHoveredFillColor: '#1E7594',
+    cardBackgroundColor: '#eaf2f4',
   },
   foodsTheme: {
     accentColor: '#F3832D',
@@ -93,6 +100,7 @@ export const THEME_COLOR_MAP: Record<string, ThemeColorConfig> = {
     accentHoveredColor: '#F3832D',
     accentHoveredTextColor: '#ffffff',
     accentHoveredFillColor: '#F3832D',
+    cardBackgroundColor: '#f4ebe4',
   },
 };
 
