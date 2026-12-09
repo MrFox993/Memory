@@ -81,7 +81,7 @@ The application uses a **lazy-loading architecture**: only the start screen is i
 │   │   ├── components/            # Screen and component styles
 │   │   └── main.scss              # Main SCSS entry point
 │   ├── types/
-│   │   └── game.ts                # Shared TypeScript domain types
+│   │   └── types.ts                # Shared TypeScript domain types
 │   ├── ui/
 │   │   ├── game-header.ts         # Score and active-player display updates
 │   │   ├── screen-loader.ts       # Fetches and injects screen HTML fragments
