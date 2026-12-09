@@ -24,7 +24,8 @@ export function getThemeImageSrc(theme: ThemeAssetConfig, imageName: string): st
 /**
  * Builds the image URL for a player's pawn icon.
  *
- * @param player - Player whose pawn icon should be loaded.
+ * @param player Player whose pawn icon should be loaded.
+ * @param extension file format
  * @returns Pawn icon URL for the current deployment base.
  */
 export function getPlayerPawnSrc(player: Player, extension: 'svg' | 'png' = 'png'): string {

@@ -10,6 +10,7 @@ export type GameState = {
   matchedPairs: number;
 };
 
+/** The single shared instance of the mutable game state. */
 export const gameState: GameState = {
   activePlayer: 'blue',
   scores: { blue: 0, orange: 0 },
