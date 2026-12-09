@@ -226,6 +226,7 @@ body:has(.end-screen:not(.hide)) {
     object-fit: cover;
     pointer-events: none;
     user-select: none;
+    border-radius: 14px;
   }
 
   &--flipped &__inner,
@@ -499,7 +500,8 @@ body:has(.end-screen:not(.hide)) {
   }
 
   .memory-card {
-    &__face {
+    &__face,
+    &__image {
       border-radius: 12px;
     }
   }
@@ -614,6 +616,10 @@ body:has(.end-screen:not(.hide)) {
   .memory-card {
     &__face {
       border-width: 3px;
+      border-radius: 10p;
+    }
+    
+    &__image {
       border-radius: 10px;
     }
   }
@@ -670,6 +676,9 @@ body:has(.end-screen:not(.hide)) {
   .memory-card {
     &__face {
       border-width: 2px;
+      border-radius: 8px;
+    }
+    &__image {
       border-radius: 8px;
     }
   }
@@ -748,7 +757,8 @@ body:has(.end-screen:not(.hide)) {
   }
 
   .memory-card {
-    &__face {
+    &__face,
+    &__image {
       border-radius: 6px;
     }
   }
@@ -843,6 +853,10 @@ body:has(.end-screen:not(.hide)) {
   .memory-card {
     &__face {
       border-width: 2px;
+      border-radius: 8px;
+    }
+
+    &__image {
       border-radius: 8px;
     }
   }
