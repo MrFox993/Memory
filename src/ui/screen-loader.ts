@@ -1,5 +1,3 @@
-/* Screen registry and mount point ------------------------------- */
-
 const SCREEN_HTML_LOADERS: Record<ScreenName, ScreenHtmlLoader> = {
   settings: () => import('../screens/settings-screen.html?raw'),
   game: () => import('../screens/game-screen.html?raw'),
